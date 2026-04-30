@@ -20,10 +20,16 @@
         <h2>Entrar</h2>
         <form id="formLogin">
           <div class="form-group">
-            <input class="input" type="email" id="email" placeholder="E-mail" required>
+            <div class="input-float">
+              <input class="input" type="email" id="email" placeholder=" " required>
+              <label for="email">E-mail</label>
+            </div>
           </div>
           <div class="form-group">
-            <input class="input" type="password" id="senha" placeholder="Senha" required>
+            <div class="input-float">
+              <input class="input" type="password" id="senha" placeholder=" " required>
+              <label for="senha">Senha</label>
+            </div>
           </div>
           <a href="#" class="login-forgot">Esqueceu a senha?</a>
           <button type="submit" class="btn btn-primary login-btn">Entrar</button>
@@ -37,6 +43,7 @@
 
     <!-- Lado direito — decorativo -->
     <div class="login-left">
+      <div class="login-circle login-circle--3"></div>
       <div class="login-left-content">
         <div class="login-logo">
           <div class="login-logo-icon">
