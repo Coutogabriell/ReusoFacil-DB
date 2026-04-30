@@ -8,6 +8,7 @@ body {
 
 .login-wrapper {
   display: flex;
+  width: 100%;
   height: 100vh;
   overflow: hidden;
 }
@@ -147,7 +148,7 @@ body {
   position: relative;
   z-index: 1;
   text-align: center;
-  max-width: 380px;
+  max-width: 500px;
 }
 
 .login-logo {
@@ -186,7 +187,7 @@ body {
   font-size: 40px;
   font-weight: 700;
   color: var(--white);
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   line-height: 1.3;
   white-space: nowrap;
   text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
@@ -194,34 +195,53 @@ body {
 }
 
 .login-sub-text {
-  font-size: 15px;
+  font-size: 24px;
   color: rgba(255, 255, 255, 0.8);
   line-height: 1.6;
   font-family: 'Inter', sans-serif;
 }
 
 @media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
   .login-wrapper {
     flex-direction: column-reverse;
     height: auto;
-    min-height: 100vh;
-    overflow: visible;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    width: 100%;
   }
 
   .login-left,
   .login-right {
     width: 100%;
+    min-width: 0;
   }
 
   .login-left {
-    border-radius: 0 0 60px 60px;
-    padding: 40px 24px;
-    min-height: 260px;
+    border-radius: 0 0 50px 50px;
+    padding: 32px 24px;
+    min-height: auto;
+  }
+
+  .login-logo {
+    margin-bottom: 20px;
+  }
+
+  .login-logo span {
+    font-size: 22px;
   }
 
   .login-left h1 {
     white-space: normal;
     font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .login-sub-text {
+    font-size: 14px;
   }
 
   .login-left-content {
@@ -229,11 +249,18 @@ body {
   }
 
   .login-right {
-    padding: 40px 24px;
-    height: auto;
+    flex: 1;
+    padding: 32px 20px;
+    justify-content: center;
   }
 
   .login-form-box {
     max-width: 100%;
+    width: 100%;
+  }
+
+  .login-form-box h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
   }
 }
