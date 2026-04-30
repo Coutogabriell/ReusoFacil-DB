@@ -81,7 +81,7 @@ senhaInput.addEventListener('input', () => {
   }
 });
 
-document.getElementById('formCadastro').addEventListener('submit', e => {
+document.getElementById('formCadastro').addEventListener('submit', async e => {
   e.preventDefault();
 
   const erroNome      = validateNome(nomeInput.value);
@@ -96,5 +96,32 @@ document.getElementById('formCadastro').addEventListener('submit', e => {
 
   if (erroNome || erroEmail || erroSenha || erroConfirmar) return;
 
-  // TODO: enviar para o backend
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Criando conta...';
+
+  try {
+    const dados = await cadastrar({
+      nome: nomeInput.value.trim(),
+      email: emailInput.value,
+      senha: senhaInput.value
+    });
+
+    if (dados.erro) {
+      if (dados.erro.includes('E-mail já cadastrado')) {
+        showError(emailInput, dados.erro);
+      } else {
+        showError(nomeInput, dados.erro);
+      }
+      return;
+    }
+
+    salvarSessao(dados.token, dados.usuario);
+    window.location.href = '../index.html';
+  } catch {
+    showError(nomeInput, 'Erro de conexão. Tente novamente.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Entrar';
+  }
 });

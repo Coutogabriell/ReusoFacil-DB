@@ -51,7 +51,7 @@ senhaInput.addEventListener('blur', () => {
   err ? showError(senhaInput, err) : clearError(senhaInput);
 });
 
-document.getElementById('formLogin').addEventListener('submit', e => {
+document.getElementById('formLogin').addEventListener('submit', async e => {
   e.preventDefault();
 
   const erroEmail = validateEmail(emailInput.value);
@@ -62,5 +62,24 @@ document.getElementById('formLogin').addEventListener('submit', e => {
 
   if (erroEmail || erroSenha) return;
 
-  // TODO: autenticar com o backend
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Entrando...';
+
+  try {
+    const dados = await login({ email: emailInput.value, senha: senhaInput.value });
+
+    if (dados.erro) {
+      showError(emailInput, dados.erro);
+      return;
+    }
+
+    salvarSessao(dados.token, dados.usuario);
+    window.location.href = '../index.html';
+  } catch {
+    showError(emailInput, 'Erro de conexão. Tente novamente.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Entrar';
+  }
 });
