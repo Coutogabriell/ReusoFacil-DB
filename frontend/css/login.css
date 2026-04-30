@@ -116,7 +116,7 @@ body {
 .login-left {
   width: 50%;
   background: var(--green-dark);
-  border-radius: 200px 0 0 200px;
+  border-radius: clamp(60px, 12vw, 200px) 0 0 clamp(60px, 12vw, 200px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,4 +198,42 @@ body {
   color: rgba(255, 255, 255, 0.8);
   line-height: 1.6;
   font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 768px) {
+  .login-wrapper {
+    flex-direction: column-reverse;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .login-left,
+  .login-right {
+    width: 100%;
+  }
+
+  .login-left {
+    border-radius: 0 0 60px 60px;
+    padding: 40px 24px;
+    min-height: 260px;
+  }
+
+  .login-left h1 {
+    white-space: normal;
+    font-size: 26px;
+  }
+
+  .login-left-content {
+    max-width: 100%;
+  }
+
+  .login-right {
+    padding: 40px 24px;
+    height: auto;
+  }
+
+  .login-form-box {
+    max-width: 100%;
+  }
 }
