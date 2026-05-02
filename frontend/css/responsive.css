@@ -59,7 +59,7 @@
     flex-direction: column;
   }
 
-  .form-row > * {
+  .form-row>* {
     width: 100%;
   }
 }

@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -55,8 +57,8 @@ body {
   transition: all 0.2s ease;
 }
 
-.input-float input:focus + label,
-.input-float input:not(:placeholder-shown) + label {
+.input-float input:focus+label,
+.input-float input:not(:placeholder-shown)+label {
   top: 7px;
   transform: translateY(0);
   font-size: 11px;
@@ -82,7 +84,9 @@ body {
   transition: color 0.2s;
 }
 
-.toggle-senha:hover { color: var(--dark); }
+.toggle-senha:hover {
+  color: var(--dark);
+}
 
 .input {
   width: 100%;
@@ -147,7 +151,9 @@ body {
   margin-bottom: 16px;
 }
 
-.login-btn:hover { background: var(--green-mid); }
+.login-btn:hover {
+  background: var(--green-mid);
+}
 
 .login-divider {
   text-align: center;
@@ -166,8 +172,14 @@ body {
   height: 1px;
   background: var(--gray-200);
 }
-.login-divider::before { left: 0; }
-.login-divider::after  { right: 0; }
+
+.login-divider::before {
+  left: 0;
+}
+
+.login-divider::after {
+  right: 0;
+}
 
 .login-signup {
   text-align: center;
@@ -252,7 +264,8 @@ body {
 }
 
 .login-logo-icon {
-  width: 80px; height: 80px;
+  width: 80px;
+  height: 80px;
   background: var(--white);
   border-radius: 18px;
   display: flex;
@@ -293,7 +306,9 @@ body {
 }
 
 @media (max-width: 768px) {
-  body { overflow-x: hidden; }
+  body {
+    overflow-x: hidden;
+  }
 
   .login-wrapper {
     flex-direction: column-reverse;
@@ -315,7 +330,9 @@ body {
     min-height: auto;
   }
 
-  .login-logo { margin-bottom: 20px; }
+  .login-logo {
+    margin-bottom: 20px;
+  }
 
   .login-logo-icon {
     width: 56px;
@@ -323,18 +340,27 @@ body {
     border-radius: 14px;
   }
 
-  .login-logo-icon img { width: 34px; height: 34px; }
+  .login-logo-icon img {
+    width: 34px;
+    height: 34px;
+  }
 
-  .login-logo span { font-size: 28px; }
+  .login-logo span {
+    font-size: 28px;
+  }
 
   .login-left h1 {
     font-size: 26px;
     margin-bottom: 10px;
   }
 
-  .login-sub-text { font-size: 14px; }
+  .login-sub-text {
+    font-size: 14px;
+  }
 
-  .login-left-content { max-width: 100%; }
+  .login-left-content {
+    max-width: 100%;
+  }
 
   .login-right {
     flex: 1;
@@ -347,5 +373,7 @@ body {
     width: 100%;
   }
 
-  .login-form-box h2 { font-size: 22px; }
+  .login-form-box h2 {
+    font-size: 22px;
+  }
 }

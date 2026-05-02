@@ -1,5 +1,5 @@
-const db      = require('../config/database');
-const bcrypt  = require('bcryptjs');
+const db = require('../config/database');
+const bcrypt = require('bcryptjs');
 
 const Usuario = {
   async criar({ nome, email, senha }) {

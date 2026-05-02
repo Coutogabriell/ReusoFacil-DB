@@ -1,8 +1,8 @@
-const express  = require('express');
-const router   = express.Router();
-const jwt      = require('jsonwebtoken');
-const bcrypt   = require('bcryptjs');
-const Usuario  = require('../models/Usuario');
+const express = require('express');
+const router = express.Router();
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+const Usuario = require('../models/Usuario');
 
 const SECRET = process.env.JWT_SECRET || 'reusofacil_secret_key';
 
@@ -20,7 +20,7 @@ router.post('/cadastro', async (req, res) => {
       return res.status(409).json({ erro: 'E-mail já cadastrado.' });
     }
 
-    const id    = await Usuario.criar({ nome, email, senha });
+    const id = await Usuario.criar({ nome, email, senha });
     const token = jwt.sign({ id, email }, SECRET, { expiresIn: '7d' });
 
     res.status(201).json({ token, usuario: { id, nome, email } });
