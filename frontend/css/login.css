@@ -430,7 +430,7 @@ body {
 
   .login-right {
     flex: 1;
-    padding: 0px 20px 32px;
+    padding: 24px 20px 32px;
     justify-content: flex-start;
   }
 
