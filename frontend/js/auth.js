@@ -18,25 +18,32 @@ async function login({ email, senha }) {
   return res.json();
 }
 
-function salvarSessao(token, usuario) {
-  localStorage.setItem('token', token);
-  localStorage.setItem('usuario', JSON.stringify(usuario));
+function salvarSessao(token, usuario, lembrar = true) {
+  const storage = lembrar ? localStorage : sessionStorage;
+  storage.setItem('token', token);
+  storage.setItem('usuario', JSON.stringify(usuario));
+}
+
+function _getStorage() {
+  return localStorage.getItem('token') ? localStorage : sessionStorage;
 }
 
 function obterToken() {
-  return localStorage.getItem('token');
+  return _getStorage().getItem('token');
 }
 
 function obterUsuario() {
-  const u = localStorage.getItem('usuario');
+  const u = _getStorage().getItem('usuario');
   return u ? JSON.parse(u) : null;
 }
 
 function encerrarSessao() {
   localStorage.removeItem('token');
   localStorage.removeItem('usuario');
+  sessionStorage.removeItem('token');
+  sessionStorage.removeItem('usuario');
 }
 
 function estaLogado() {
-  return !!localStorage.getItem('token');
+  return !!(localStorage.getItem('token') || sessionStorage.getItem('token'));
 }

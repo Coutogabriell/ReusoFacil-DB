@@ -7,7 +7,7 @@
   <title>Login — ReusoFácil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Suwannaphum:wght@700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Suwannaphum:wght@700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../css/reset.css">
   <link rel="stylesheet" href="../css/variaveis.css">
@@ -21,7 +21,9 @@
     <!-- Lado esquerdo — formulário -->
     <div class="login-right">
       <div class="login-form-box">
+        <a href="../index.html" class="login-voltar">← Voltar</a>
         <h2>Entrar</h2>
+        <p class="login-subtitle">Acesse sua conta para salvar dicas e pontos.</p>
         <form id="formLogin">
           <div class="form-group">
             <div class="input-float">
@@ -45,7 +47,14 @@
             </div>
             <span class="field-error"></span>
           </div>
-          <a href="#" class="login-forgot">Esqueceu a senha?</a>
+          <div class="login-remember-row">
+            <label class="login-remember">
+              <input type="checkbox" id="lembrarMe" checked>
+              <span class="login-remember-box"></span>
+              Lembrar de mim
+            </label>
+            <a href="#" class="login-forgot">Esqueceu a senha?</a>
+          </div>
           <button type="submit" class="btn btn-primary login-btn">Entrar</button>
         </form>
         <div class="login-divider"><span>ou</span></div>

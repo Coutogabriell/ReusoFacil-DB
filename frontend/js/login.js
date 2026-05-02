@@ -41,16 +41,6 @@ function validateSenha(value) {
 const emailInput = document.getElementById('email');
 const senhaInput = document.getElementById('senha');
 
-emailInput.addEventListener('blur', () => {
-  const err = validateEmail(emailInput.value);
-  err ? showError(emailInput, err) : clearError(emailInput);
-});
-
-senhaInput.addEventListener('blur', () => {
-  const err = validateSenha(senhaInput.value);
-  err ? showError(senhaInput, err) : clearError(senhaInput);
-});
-
 document.getElementById('formLogin').addEventListener('submit', async e => {
   e.preventDefault();
 
@@ -74,7 +64,8 @@ document.getElementById('formLogin').addEventListener('submit', async e => {
       return;
     }
 
-    salvarSessao(dados.token, dados.usuario);
+    const lembrar = document.getElementById('lembrarMe').checked;
+    salvarSessao(dados.token, dados.usuario, lembrar);
     window.location.href = '../index.html';
   } catch {
     showError(emailInput, 'Erro de conexão. Tente novamente.');

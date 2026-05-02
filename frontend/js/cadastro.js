@@ -54,33 +54,6 @@ const emailInput = document.getElementById('email');
 const senhaInput = document.getElementById('senha');
 const confirmarInput = document.getElementById('confirmarSenha');
 
-nomeInput.addEventListener('blur', () => {
-  const err = validateNome(nomeInput.value);
-  err ? showError(nomeInput, err) : clearError(nomeInput);
-});
-
-emailInput.addEventListener('blur', () => {
-  const err = validateEmail(emailInput.value);
-  err ? showError(emailInput, err) : clearError(emailInput);
-});
-
-senhaInput.addEventListener('blur', () => {
-  const err = validateSenha(senhaInput.value);
-  err ? showError(senhaInput, err) : clearError(senhaInput);
-});
-
-confirmarInput.addEventListener('blur', () => {
-  const err = validateConfirmar(confirmarInput.value, senhaInput.value);
-  err ? showError(confirmarInput, err) : clearError(confirmarInput);
-});
-
-senhaInput.addEventListener('input', () => {
-  if (confirmarInput.value) {
-    const err = validateConfirmar(confirmarInput.value, senhaInput.value);
-    err ? showError(confirmarInput, err) : clearError(confirmarInput);
-  }
-});
-
 document.getElementById('formCadastro').addEventListener('submit', async e => {
   e.preventDefault();
 
