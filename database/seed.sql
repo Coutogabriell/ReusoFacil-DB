@@ -1,7 +1,7 @@
 -- ============================================
 -- REUSOFÁCIL — seed.sql
 -- Dados iniciais para testar o projeto
--- Rode: mysql -u root -p reusofacil < database/seed.sql
+-- Rode noterminal do vscode: node backend/server.js
 -- ============================================
 
 USE reusofacil;
