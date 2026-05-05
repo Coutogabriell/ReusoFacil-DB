@@ -3,6 +3,7 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: var(--bg);
 }
 
 .home-container {

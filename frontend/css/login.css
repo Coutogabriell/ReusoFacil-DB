@@ -1,5 +1,5 @@
 body {
-  background: var(--white);
+  background: var(--bg);
 }
 
 .login-wrapper {
@@ -16,7 +16,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 60px;
-  background: var(--white);
+  background: var(--bg);
 }
 
 .login-form-box {
