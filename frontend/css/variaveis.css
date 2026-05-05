@@ -1,4 +1,5 @@
 :root {
+  /* Cores — Verde */
   --green-dark: #1A6B2E;
   --green-mid: #2E7D32;
   --green-deep: #145C25;
@@ -9,6 +10,7 @@
   --green-text: #1A4D20;
   --green-body: #3B6D11;
 
+  /* Cores — Neutros */
   --white: #FFFFFF;
   --bg: #F4F8F2;
   --gray-100: #F5F5F5;
@@ -19,6 +21,7 @@
   --gray-600: #555555;
   --dark: #222222;
 
+  /* Cores — Feedback */
   --red-bg: #FCEBEB;
   --red-text: #A32D2D;
   --amber-bg: #FAEEDA;
@@ -26,6 +29,7 @@
   --purple-bg: #EEEDFE;
   --purple-text: #534AB7;
 
+  /* Tipografia */
   --font-sans: 'Inter', sans-serif;
   --text-xs: 11px;
   --text-sm: 13px;
@@ -36,6 +40,7 @@
   --text-3xl: 36px;
   --text-4xl: 52px;
 
+  /* Espaçamento */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -44,6 +49,7 @@
   --space-2xl: 64px;
   --space-3xl: 80px;
 
+  /* Bordas */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -51,10 +57,12 @@
   --radius-2xl: 24px;
   --radius-full: 999px;
 
+  /* Sombras */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
 
+  /* Layout */
   --transition: 0.2s ease;
   --navbar-height: 64px;
   --container-width: 1280px;
