@@ -13,7 +13,7 @@ const Usuario = {
 
   async buscarPorEmail(email) {
     const [rows] = await db.execute(
-      'SELECT * FROM usuarios WHERE email = ?',
+      'SELECT id, nome, email, senha FROM usuarios WHERE email = ?',
       [email]
     );
     return rows[0] || null;
