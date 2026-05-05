@@ -1,49 +1,54 @@
 const API_URL = 'http://localhost:3000/api/auth';
+const TOKEN_KEY = 'token';
+const USUARIO_KEY = 'usuario';
 
-async function cadastrar({ nome, email, senha }) {
-  const res = await fetch(`${API_URL}/cadastro`, {
+async function _post(endpoint, body) {
+  const res = await fetch(`${API_URL}/${endpoint}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ nome, email, senha })
+    body: JSON.stringify(body),
   });
   return res.json();
 }
 
-async function login({ email, senha }) {
-  const res = await fetch(`${API_URL}/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, senha })
-  });
-  return res.json();
+function cadastrar({ nome, email, senha }) {
+  return _post('cadastro', { nome, email, senha });
+}
+
+function login({ email, senha }) {
+  return _post('login', { email, senha });
 }
 
 function salvarSessao(token, usuario, lembrar = true) {
   const storage = lembrar ? localStorage : sessionStorage;
-  storage.setItem('token', token);
-  storage.setItem('usuario', JSON.stringify(usuario));
+  storage.setItem(TOKEN_KEY, token);
+  storage.setItem(USUARIO_KEY, JSON.stringify(usuario));
 }
 
 function _getStorage() {
-  return localStorage.getItem('token') ? localStorage : sessionStorage;
+  return localStorage.getItem(TOKEN_KEY) ? localStorage : sessionStorage;
 }
 
 function obterToken() {
-  return _getStorage().getItem('token');
+  return _getStorage().getItem(TOKEN_KEY);
 }
 
 function obterUsuario() {
-  const u = _getStorage().getItem('usuario');
-  return u ? JSON.parse(u) : null;
+  try {
+    const raw = _getStorage().getItem(USUARIO_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
 }
 
 function encerrarSessao() {
-  localStorage.removeItem('token');
-  localStorage.removeItem('usuario');
-  sessionStorage.removeItem('token');
-  sessionStorage.removeItem('usuario');
+  [localStorage, sessionStorage].forEach(s => {
+    s.removeItem(TOKEN_KEY);
+    s.removeItem(USUARIO_KEY);
+  });
 }
 
 function estaLogado() {
-  return !!(localStorage.getItem('token') || sessionStorage.getItem('token'));
+  return !!(localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY));
 }
