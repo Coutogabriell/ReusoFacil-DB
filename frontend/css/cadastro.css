@@ -1,11 +1,5 @@
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  font-family: var(--font-sans);
-  background: #fff;
+  background: var(--white);
 }
 
 .cadastro-wrapper {
@@ -22,7 +16,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 60px;
-  background: #fff;
+  background: var(--white);
 }
 
 .cadastro-form-box {
@@ -32,11 +26,11 @@ body {
 
 .cadastro-voltar {
   display: inline-block;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--gray-500);
   text-decoration: none;
   margin-bottom: 20px;
-  transition: color 0.2s;
+  transition: color var(--transition);
 }
 
 .cadastro-voltar:hover {
@@ -53,7 +47,7 @@ body {
 .cadastro-subtitle {
   font-size: 14px;
   color: var(--gray-500);
-  margin-bottom: 24px;
+  margin-bottom: var(--space-lg);
 }
 
 .form-group {
@@ -72,15 +66,15 @@ body {
   font-size: 14px;
   color: #747474;
   pointer-events: none;
-  transition: all 0.2s ease;
+  transition: var(--transition);
 }
 
-.input-float input:focus+label,
-.input-float input:not(:placeholder-shown)+label,
-.input-float input:-webkit-autofill+label {
+.input-float input:focus + label,
+.input-float input:not(:placeholder-shown) + label,
+.input-float input:-webkit-autofill + label {
   top: 7px;
   transform: translateY(0);
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--green-dark);
 }
 
@@ -93,14 +87,12 @@ body {
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  background: none;
-  border: none;
   cursor: pointer;
   color: var(--gray-400);
   display: flex;
   align-items: center;
-  padding: 4px;
-  transition: color 0.2s;
+  padding: var(--space-xs);
+  transition: color var(--transition);
 }
 
 .toggle-senha:hover {
@@ -110,12 +102,12 @@ body {
 .input {
   width: 100%;
   padding: 22px 16px 8px;
-  background: #EEEEEE;
+  background: var(--gray-200);
   border: 1.5px solid transparent;
   border-radius: var(--radius-md);
   font-size: 14px;
   color: var(--dark);
-  transition: border-color 0.2s;
+  transition: border-color var(--transition);
 }
 
 .input:hover {
@@ -125,6 +117,14 @@ body {
 .input:focus {
   outline: none;
   border-color: var(--green-dark);
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--gray-200) inset;
+  -webkit-text-fill-color: var(--dark);
+  border-color: var(--gray-300);
 }
 
 .input--error {
@@ -137,7 +137,7 @@ body {
   font-size: 12px;
   color: var(--red-text);
   margin-top: 5px;
-  padding-left: 4px;
+  padding-left: var(--space-xs);
 }
 
 .field-error.visible {
@@ -147,16 +147,16 @@ body {
 .cadastro-btn {
   width: 100%;
   padding: 14px;
-  font-size: 15px;
+  font-size: var(--text-md);
   font-weight: 600;
   background: var(--green-dark);
   color: var(--white);
   border: none;
   border-radius: var(--radius-lg);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--transition);
   margin-top: 6px;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .cadastro-btn:hover {
@@ -166,9 +166,9 @@ body {
 .cadastro-divider {
   text-align: center;
   position: relative;
-  margin: 16px 0;
+  margin: var(--space-md) 0;
   color: var(--gray-400);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .cadastro-divider::before,
@@ -181,19 +181,14 @@ body {
   background: var(--gray-200);
 }
 
-.cadastro-divider::before {
-  left: 0;
-}
-
-.cadastro-divider::after {
-  right: 0;
-}
+.cadastro-divider::before { left: 0; }
+.cadastro-divider::after  { right: 0; }
 
 .cadastro-login {
   text-align: center;
   font-size: 14px;
   color: var(--gray-500);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .cadastro-login a {
@@ -314,20 +309,19 @@ body {
   font-size: 40px;
   font-weight: 700;
   color: var(--white);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
   line-height: 1.3;
   text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .cadastro-deco-text {
   font-size: 24px;
   color: rgba(255, 255, 255, 0.8);
   line-height: 1.6;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
-/* Responsivo */
 @media (max-width: 768px) {
   body {
     overflow-x: hidden;
@@ -369,7 +363,7 @@ body {
   }
 
   .cadastro-logo span {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
 
   .cadastro-deco-content h2 {
@@ -397,6 +391,6 @@ body {
   }
 
   .cadastro-form-box h1 {
-    font-size: 22px;
+    font-size: var(--text-xl);
   }
 }
