@@ -15,7 +15,7 @@ body {
   overflow: hidden;
 }
 
-/* ── Lado esquerdo — formulário ── */
+/* Formulário */
 .cadastro-form-side {
   width: 50%;
   display: flex;
@@ -43,7 +43,7 @@ body {
   color: var(--green-dark);
 }
 
-.cadastro-form-box h2 {
+.cadastro-form-box h1 {
   font-size: 32px;
   font-weight: 800;
   color: var(--dark);
@@ -117,7 +117,6 @@ body {
   color: var(--dark);
   transition: border-color 0.2s;
 }
-
 
 .input:hover {
   border-color: var(--gray-400);
@@ -224,7 +223,7 @@ body {
   text-decoration: underline;
 }
 
-/* ── Lado direito — decorativo ── */
+/* Painel decorativo */
 .cadastro-deco-side {
   width: 50%;
   background: var(--green-dark);
@@ -311,7 +310,7 @@ body {
   font-family: 'Suwannaphum', sans-serif;
 }
 
-.cadastro-deco-content h1 {
+.cadastro-deco-content h2 {
   font-size: 40px;
   font-weight: 700;
   color: var(--white);
@@ -328,7 +327,7 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
-/* ── Responsivo ── */
+/* Responsivo */
 @media (max-width: 768px) {
   body {
     overflow-x: hidden;
@@ -373,7 +372,7 @@ body {
     font-size: 28px;
   }
 
-  .cadastro-deco-content h1 {
+  .cadastro-deco-content h2 {
     font-size: 26px;
     margin-bottom: 10px;
   }
@@ -397,7 +396,7 @@ body {
     width: 100%;
   }
 
-  .cadastro-form-box h2 {
+  .cadastro-form-box h1 {
     font-size: 22px;
   }
 }
