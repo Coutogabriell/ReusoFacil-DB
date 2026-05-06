@@ -70,9 +70,9 @@ body {
   transition: var(--transition);
 }
 
-.input-float input:focus + label,
-.input-float input:not(:placeholder-shown) + label,
-.input-float input:-webkit-autofill + label {
+.input-float input:focus+label,
+.input-float input:not(:placeholder-shown)+label,
+.input-float input:-webkit-autofill+label {
   top: 7px;
   transform: translateY(0);
   font-size: var(--text-xs);
@@ -177,12 +177,12 @@ body {
   transition: background var(--transition), border-color var(--transition);
 }
 
-.login-remember input[type="checkbox"]:checked + .login-remember-box {
+.login-remember input[type="checkbox"]:checked+.login-remember-box {
   background: var(--green-dark);
   border-color: var(--green-dark);
 }
 
-.login-remember input[type="checkbox"]:checked + .login-remember-box::after {
+.login-remember input[type="checkbox"]:checked+.login-remember-box::after {
   content: '';
   position: absolute;
   width: 5px;
@@ -240,8 +240,13 @@ body {
   background: var(--gray-200);
 }
 
-.login-divider::before { left: 0; }
-.login-divider::after  { right: 0; }
+.login-divider::before {
+  left: 0;
+}
+
+.login-divider::after {
+  right: 0;
+}
 
 .login-signup {
   text-align: center;
@@ -365,77 +370,4 @@ body {
   color: rgba(255, 255, 255, 0.8);
   line-height: 1.6;
   font-family: var(--font-sans);
-}
-
-@media (max-width: 768px) {
-  body {
-    overflow-x: hidden;
-  }
-
-  .login-wrapper {
-    flex-direction: column-reverse;
-    height: auto;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    width: 100%;
-  }
-
-  .login-panel,
-  .login-form {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .login-panel {
-    border-radius: 0 0 50px 50px;
-    padding: 52px 24px;
-    min-height: auto;
-  }
-
-  .login-logo {
-    margin-bottom: 20px;
-  }
-
-  .login-logo-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-  }
-
-  .login-logo-icon img {
-    width: 34px;
-    height: 34px;
-  }
-
-  .login-logo span {
-    font-size: var(--text-2xl);
-  }
-
-  .login-panel h2 {
-    font-size: 26px;
-    margin-bottom: 10px;
-  }
-
-  .login-sub-text {
-    font-size: 14px;
-  }
-
-  .login-panel-content {
-    max-width: 100%;
-  }
-
-  .login-form {
-    flex: 1;
-    padding: 24px 20px 32px;
-    justify-content: flex-start;
-  }
-
-  .login-form-box {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .login-form-box h1 {
-    font-size: var(--text-xl);
-  }
 }

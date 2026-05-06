@@ -1,49 +1,144 @@
-/* Breakpoints de referência:
-   mobile-sm:  480px
-   mobile:     768px
-   tablet:    1024px
-   desktop:   1280px
-*/
+/* ==============================================
+   Responsividade centralizada — ReusoFácil
+   Breakpoints:
+     mobile-sm : 480px
+     mobile    : 768px
+     md        : 900px
+     tablet    : 1024px
+   ============================================== */
 
+/* ── 1024px (tablet) ─────────────────────────── */
+@media (max-width: 1024px) {
+  /* Global */
+  .container { padding: 0 20px; }
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-2xl); }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: var(--space-2xl) 0; }
+
+  /* Navbar */
+  .navbar { padding: 0 32px; }
+  .navbar-links a { padding: 7px 12px; font-size: var(--text-sm); }
+  .user-pill { gap: 6px; }
+
+  /* Home */
+  .home-container { padding: 0 40px; }
+  .hero-body { padding: 40px 40px 60px; grid-template-columns: 1fr 280px; gap: 32px; }
+  .hero-title { font-size: 46px; }
+  .categorias-grid { grid-template-columns: repeat(2, 1fr); }
+  .impacto-strip { grid-template-columns: 1fr 1fr; gap: var(--space-lg); min-height: auto; }
+}
+
+/* ── 900px (layouts de tela cheia) ──────────────*/
+@media (max-width: 900px) {
+  /* Reseta o body fixo usado em home e educação */
+  body { height: auto; overflow: auto; }
+
+  /* Educação */
+  main { padding: var(--space-lg) var(--space-lg) 0; }
+  .home-container { padding: 0 var(--space-md); }
+  .secao-principal { grid-template-columns: 1fr; }
+  .cards-mais { grid-template-columns: 1fr; }
+  .reader-title { font-size: 26px; }
+}
+
+/* ── 768px (mobile) ──────────────────────────── */
 @media (max-width: 768px) {
+  /* Global */
+  body { overflow-x: hidden; }
+  .container { padding: 0 var(--space-md); }
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-lg); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding: var(--space-xl) 0; }
+  .btn { width: 100%; }
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: block !important; }
+  .card { padding: var(--space-md); }
+  .form-row { flex-direction: column; }
+  .form-row > * { width: 100%; }
+
+  /* Navbar */
+  .navbar { padding: 0 20px; position: relative; }
+  .navbar-links-pill { display: none; }
+  .navbar-actions { display: none; }
+  .navbar-inner { justify-content: space-between; }
+  .navbar-hamburger { display: flex; }
+  .user-name { display: none; }
+  .user-pill { padding: 5px; gap: var(--space-xs); }
 
   /* Footer */
-  .footer-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
+  .footer-inner { flex-direction: column; text-align: center; gap: var(--space-md); }
+  .footer-links { position: static; transform: none; flex-wrap: wrap; justify-content: center; }
 
-  .footer-links {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* Cards */
-  .card {
-    padding: var(--space-md);
-  }
-
-  /* Formulários */
-  .form-row {
-    flex-direction: column;
-  }
-
-  .form-row>* {
-    width: 100%;
-  }
+  /* Home */
+  .home-container { padding: 0 var(--space-md); }
+  .hero-body { grid-template-columns: 1fr; padding: var(--space-lg) var(--space-md) var(--space-xl); gap: var(--space-lg); }
+  .hero-title { font-size: var(--text-3xl); }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+  .categorias-grid { grid-template-columns: repeat(2, 1fr); }
+  .impacto-strip { grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px var(--space-lg); }
 
   /* Mapa */
-  .mapa-wrapper {
-    flex-direction: column;
-  }
+  .mapa-wrapper { flex-direction: column; }
+  .mapa-sidebar { width: 100%; max-height: 300px; overflow-y: auto; }
+  .mapa-container { height: 400px; }
 
-  .mapa-sidebar {
-    width: 100%;
-    max-height: 300px;
-    overflow-y: auto;
-  }
+  /* Login */
+  .login-wrapper { flex-direction: column-reverse; height: auto; min-height: 100dvh; overflow-x: hidden; width: 100%; }
+  .login-panel, .login-form { width: 100%; min-width: 0; }
+  .login-panel { border-radius: 0 0 50px 50px; padding: 52px 24px; min-height: auto; }
+  .login-logo { margin-bottom: 20px; }
+  .login-logo-icon { width: 56px; height: 56px; border-radius: 14px; }
+  .login-logo-icon img { width: 34px; height: 34px; }
+  .login-logo span { font-size: var(--text-2xl); }
+  .login-panel h2 { font-size: 26px; margin-bottom: 10px; }
+  .login-sub-text { font-size: 14px; }
+  .login-panel-content { max-width: 100%; }
+  .login-form { flex: 1; padding: 24px 20px 32px; justify-content: flex-start; }
+  .login-form-box { max-width: 100%; width: 100%; }
+  .login-form-box h1 { font-size: var(--text-xl); }
 
-  .mapa-container {
-    height: 400px;
-  }
+  /* Cadastro */
+  .cadastro-wrapper { flex-direction: column-reverse; height: auto; min-height: 100dvh; overflow-x: hidden; width: 100%; }
+  .cadastro-form-side, .cadastro-deco-side { width: 100%; min-width: 0; }
+  .cadastro-deco-side { border-radius: 0 0 50px 50px; padding: 32px 24px; min-height: auto; }
+  .cadastro-logo { margin-bottom: 20px; }
+  .cadastro-logo-icon { width: 56px; height: 56px; border-radius: 14px; }
+  .cadastro-logo-icon img { width: 34px; height: 34px; }
+  .cadastro-logo span { font-size: var(--text-2xl); }
+  .cadastro-deco-content h2 { font-size: 26px; margin-bottom: 10px; }
+  .cadastro-deco-text { font-size: 14px; }
+  .cadastro-deco-content { max-width: 100%; }
+  .cadastro-form-side { flex: 1; padding: 32px 20px; justify-content: center; }
+  .cadastro-form-box { max-width: 100%; width: 100%; }
+  .cadastro-form-box h1 { font-size: var(--text-xl); }
+}
+
+/* ── 480px (mobile pequeno) ──────────────────── */
+@media (max-width: 480px) {
+  /* Global */
+  .container { padding: 0 12px; }
+  h1 { font-size: var(--text-xl); }
+  h2 { font-size: var(--text-lg); }
+
+  /* Navbar */
+  .navbar { padding: 0 var(--space-md); }
+  .user-avatar { width: 28px; height: 28px; font-size: 10px; }
+  .user-logout { width: 24px; height: 24px; }
+
+  /* Footer */
+  .footer-brand span { display: none; }
+  .footer-copy { font-size: 12px; }
+
+  /* Home */
+  .hero-title { font-size: var(--text-2xl); }
+  .hero-desc { font-size: var(--text-md); }
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn-mint,
+  .hero-actions .btn-ghost-white { width: 100%; justify-content: center; }
+  .categorias-grid { grid-template-columns: 1fr; }
+  .impacto-strip { grid-template-columns: 1fr; gap: var(--space-md); }
 }

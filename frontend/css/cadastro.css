@@ -69,9 +69,9 @@ body {
   transition: var(--transition);
 }
 
-.input-float input:focus + label,
-.input-float input:not(:placeholder-shown) + label,
-.input-float input:-webkit-autofill + label {
+.input-float input:focus+label,
+.input-float input:not(:placeholder-shown)+label,
+.input-float input:-webkit-autofill+label {
   top: 7px;
   transform: translateY(0);
   font-size: var(--text-xs);
@@ -181,8 +181,13 @@ body {
   background: var(--gray-200);
 }
 
-.cadastro-divider::before { left: 0; }
-.cadastro-divider::after  { right: 0; }
+.cadastro-divider::before {
+  left: 0;
+}
+
+.cadastro-divider::after {
+  right: 0;
+}
 
 .cadastro-login {
   text-align: center;
@@ -320,77 +325,4 @@ body {
   color: rgba(255, 255, 255, 0.8);
   line-height: 1.6;
   font-family: var(--font-sans);
-}
-
-@media (max-width: 768px) {
-  body {
-    overflow-x: hidden;
-  }
-
-  .cadastro-wrapper {
-    flex-direction: column-reverse;
-    height: auto;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    width: 100%;
-  }
-
-  .cadastro-form-side,
-  .cadastro-deco-side {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .cadastro-deco-side {
-    border-radius: 0 0 50px 50px;
-    padding: 32px 24px;
-    min-height: auto;
-  }
-
-  .cadastro-logo {
-    margin-bottom: 20px;
-  }
-
-  .cadastro-logo-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-  }
-
-  .cadastro-logo-icon img {
-    width: 34px;
-    height: 34px;
-  }
-
-  .cadastro-logo span {
-    font-size: var(--text-2xl);
-  }
-
-  .cadastro-deco-content h2 {
-    font-size: 26px;
-    margin-bottom: 10px;
-  }
-
-  .cadastro-deco-text {
-    font-size: 14px;
-  }
-
-  .cadastro-deco-content {
-    max-width: 100%;
-  }
-
-  .cadastro-form-side {
-    flex: 1;
-    padding: 32px 20px;
-    justify-content: center;
-  }
-
-  .cadastro-form-box {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .cadastro-form-box h1 {
-    font-size: var(--text-xl);
-  }
 }

@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReusoFácil – Educação</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReusoFácil — Educação</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Suwannaphum:wght@700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../css/reset.css">
   <link rel="stylesheet" href="../css/variaveis.css">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/navbar.css">
   <link rel="stylesheet" href="../css/footer.css">
   <link rel="stylesheet" href="../css/educacao.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body>
 
-  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="navbar-inner">
 
@@ -60,111 +64,59 @@
         <li><a href="login.html" class="mobile-entrar">Entrar</a></li>
       </ul>
     </div>
-
   </nav>
 
-  <!-- CONTEÚDO -->
   <main>
-    <h1>Aprenda mais</h1>
-    <p class="subtitle">Conteúdo sobre reciclagem e sustentabilidade</p>
 
-    <!-- Filtros -->
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filtrar(this)">Todos</button>
-      <button class="filter-btn" onclick="filtrar(this)">Reciclagem</button>
-      <button class="filter-btn" onclick="filtrar(this)">Consumo</button>
-      <button class="filter-btn" onclick="filtrar(this)">Cidades</button>
-    </div>
+    <!-- Listagem de artigos -->
+    <div id="listagem">
+      <h1>Aprenda mais</h1>
+      <p class="subtitle">Conteúdo sobre reciclagem e sustentabilidade</p>
 
-    <!-- Seção principal: destaque + lista -->
-    <div class="secao-principal">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="Todos">Todos</button>
+        <button class="filter-btn" data-filter="Reciclagem">Reciclagem</button>
+        <button class="filter-btn" data-filter="Consumo">Consumo</button>
+        <button class="filter-btn" data-filter="Cidades">Cidades</button>
+      </div>
 
-      <a class="card-destaque" href="#">
-        <span class="badge-destaque">Em Destaque</span>
-        <h2>Por que reciclar importa para sua cidade?</h2>
-        <p class="meta">5 min de leitura · ODS 11 e 12</p>
-        <button class="btn-ler">Ler artigo →</button>
-      </a>
+      <div class="secao-principal">
+        <button class="card-destaque" id="cardDestaque">
+          <span class="badge-destaque">Em Destaque</span>
+          <h2>Por que reciclar importa para sua cidade?</h2>
+          <p class="meta">5 min de leitura</p>
+          <span class="btn-ler">Ler artigo →</span>
+        </button>
 
-      <div class="lista-artigos">
-        <a class="item-artigo" href="#">
-          <div class="item-icon">💻</div>
-          <div class="item-info">
-            <div class="item-meta">Consumo <span>· 4 min</span></div>
-            <div class="item-titulo">O que acontece com o lixo eletrônico?</div>
-          </div>
-          <span class="item-seta">→</span>
-        </a>
+        <div class="lista-artigos" id="listaArtigos"></div>
+      </div>
 
-        <a class="item-artigo" href="#">
-          <div class="item-icon">🌳</div>
-          <div class="item-info">
-            <div class="item-meta">Cidades <span>· 6 min</span></div>
-            <div class="item-titulo">Cidades mais sustentáveis do Brasil</div>
-          </div>
-          <span class="item-seta">→</span>
-        </a>
-
-        <a class="item-artigo" href="#">
-          <div class="item-icon">📦</div>
-          <div class="item-info">
-            <div class="item-meta">Consumo <span>· 3 min</span></div>
-            <div class="item-titulo">Embalagens: o problema invisível</div>
-          </div>
-          <span class="item-seta">→</span>
-        </a>
-
-        <a class="item-artigo" href="#">
-          <div class="item-icon">🪱</div>
-          <div class="item-info">
-            <div class="item-meta">Reciclagem <span>· 7 min</span></div>
-            <div class="item-titulo">Como começar uma composteira em casa</div>
-          </div>
-          <span class="item-seta">→</span>
-        </a>
+      <div class="mais-ler">
+        <h2>Mais para ler</h2>
+        <div class="cards-mais" id="cardsMais"></div>
       </div>
     </div>
 
-    <!-- Mais para ler -->
-    <div class="mais-ler">
-      <h2>Mais para ler</h2>
-      <div class="cards-mais">
-
-        <a class="card-mais" href="#">
-          <div class="card-mais-img">
-            <div class="card-mais-img-badge">🟪 CIDADES</div>
-          </div>
-          <div class="card-mais-body">
-            <div class="card-mais-meta">Cidades · 5 min</div>
-            <div class="card-mais-titulo">Por que reciclar importa para sua cidade?</div>
-          </div>
-        </a>
-
-        <a class="card-mais" href="#">
-          <div class="card-mais-img">
-            <div class="card-mais-img-badge">🟦 CONSUMO</div>
-          </div>
-          <div class="card-mais-body">
-            <div class="card-mais-meta">Consumo · 4 min</div>
-            <div class="card-mais-titulo">O que acontece com o lixo eletrônico?</div>
-          </div>
-        </a>
-
-        <a class="card-mais" href="#">
-          <div class="card-mais-img">
-            <div class="card-mais-img-badge">🌳 CIDADES</div>
-          </div>
-          <div class="card-mais-body">
-            <div class="card-mais-meta">Cidades · 6 min</div>
-            <div class="card-mais-titulo">Cidades mais sustentáveis do Brasil</div>
-          </div>
-        </a>
-
+    <!-- Leitor de artigo -->
+    <div class="reader-view" id="readerView">
+      <div class="reader-inner">
+        <button class="btn-voltar" id="btnVoltar">← Voltar para artigos</button>
+        <div class="reader-cat-meta" id="readerCat"></div>
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <div class="reader-img-placeholder">
+          <span class="reader-img-emoji" id="readerEmoji"></span>
+          <span>imagem do artigo</span>
+        </div>
+        <p class="reader-body" id="readerBody"></p>
+        <div class="reader-actions">
+          <button class="btn-salvar" id="btnSalvar">★ Salvar artigo</button>
+          <button class="btn-compartilhar">Compartilhar</button>
+        </div>
       </div>
     </div>
+
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="home-container">
       <div class="footer-inner">
@@ -186,12 +138,8 @@
 
   <script src="../js/auth.js"></script>
   <script src="../js/navbar.js"></script>
-  <script>
-    function filtrar(btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-  </script>
+  <script src="../js/educacao.js"></script>
 
 </body>
+
 </html>

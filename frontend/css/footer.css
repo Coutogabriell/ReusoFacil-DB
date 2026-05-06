@@ -46,28 +46,3 @@
   color: rgba(255, 255, 255, 0.5);
   flex-shrink: 0;
 }
-
-@media (max-width: 768px) {
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-    gap: var(--space-md);
-  }
-
-  .footer-links {
-    position: static;
-    transform: none;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer-brand span {
-    display: none;
-  }
-
-  .footer-copy {
-    font-size: 12px;
-  }
-}
