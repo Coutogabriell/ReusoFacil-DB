@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReusoFácil – Educação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variaveis.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/educacao.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+
+      <a href="../index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">
+          <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil">
+        </div>
+        <span>ReusoFácil</span>
+      </a>
+
+      <div class="navbar-links-pill">
+        <ul class="navbar-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="categorias.html">Categorias</a></li>
+          <li><a href="mapa.html">Mapa de Coleta</a></li>
+          <li><a href="#">Favoritos</a></li>
+          <li><a href="educacao.html" class="active">Educação</a></li>
+          <li><a href="impacto.html">Meu Impacto</a></li>
+        </ul>
+      </div>
+
+      <div class="navbar-actions">
+        <a href="login.html" class="btn-entrar">Entrar</a>
+      </div>
+
+      <button class="navbar-hamburger" id="btnHamburger" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <div class="navbar-mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="mapa.html">Mapa de Coleta</a></li>
+        <li><a href="#">Favoritos</a></li>
+        <li><a href="educacao.html" class="active">Educação</a></li>
+        <li><a href="impacto.html">Meu Impacto</a></li>
+        <li><a href="login.html" class="mobile-entrar">Entrar</a></li>
+      </ul>
+    </div>
+
+  </nav>
+
+  <!-- CONTEÚDO -->
+  <main>
+    <h1>Aprenda mais</h1>
+    <p class="subtitle">Conteúdo sobre reciclagem e sustentabilidade</p>
+
+    <!-- Filtros -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filtrar(this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar(this)">Reciclagem</button>
+      <button class="filter-btn" onclick="filtrar(this)">Consumo</button>
+      <button class="filter-btn" onclick="filtrar(this)">Cidades</button>
+    </div>
+
+    <!-- Seção principal: destaque + lista -->
+    <div class="secao-principal">
+
+      <a class="card-destaque" href="#">
+        <span class="badge-destaque">Em Destaque</span>
+        <h2>Por que reciclar importa para sua cidade?</h2>
+        <p class="meta">5 min de leitura · ODS 11 e 12</p>
+        <button class="btn-ler">Ler artigo →</button>
+      </a>
+
+      <div class="lista-artigos">
+        <a class="item-artigo" href="#">
+          <div class="item-icon">💻</div>
+          <div class="item-info">
+            <div class="item-meta">Consumo <span>· 4 min</span></div>
+            <div class="item-titulo">O que acontece com o lixo eletrônico?</div>
+          </div>
+          <span class="item-seta">→</span>
+        </a>
+
+        <a class="item-artigo" href="#">
+          <div class="item-icon">🌳</div>
+          <div class="item-info">
+            <div class="item-meta">Cidades <span>· 6 min</span></div>
+            <div class="item-titulo">Cidades mais sustentáveis do Brasil</div>
+          </div>
+          <span class="item-seta">→</span>
+        </a>
+
+        <a class="item-artigo" href="#">
+          <div class="item-icon">📦</div>
+          <div class="item-info">
+            <div class="item-meta">Consumo <span>· 3 min</span></div>
+            <div class="item-titulo">Embalagens: o problema invisível</div>
+          </div>
+          <span class="item-seta">→</span>
+        </a>
+
+        <a class="item-artigo" href="#">
+          <div class="item-icon">🪱</div>
+          <div class="item-info">
+            <div class="item-meta">Reciclagem <span>· 7 min</span></div>
+            <div class="item-titulo">Como começar uma composteira em casa</div>
+          </div>
+          <span class="item-seta">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mais para ler -->
+    <div class="mais-ler">
+      <h2>Mais para ler</h2>
+      <div class="cards-mais">
+
+        <a class="card-mais" href="#">
+          <div class="card-mais-img">
+            <div class="card-mais-img-badge">🟪 CIDADES</div>
+          </div>
+          <div class="card-mais-body">
+            <div class="card-mais-meta">Cidades · 5 min</div>
+            <div class="card-mais-titulo">Por que reciclar importa para sua cidade?</div>
+          </div>
+        </a>
+
+        <a class="card-mais" href="#">
+          <div class="card-mais-img">
+            <div class="card-mais-img-badge">🟦 CONSUMO</div>
+          </div>
+          <div class="card-mais-body">
+            <div class="card-mais-meta">Consumo · 4 min</div>
+            <div class="card-mais-titulo">O que acontece com o lixo eletrônico?</div>
+          </div>
+        </a>
+
+        <a class="card-mais" href="#">
+          <div class="card-mais-img">
+            <div class="card-mais-img-badge">🌳 CIDADES</div>
+          </div>
+          <div class="card-mais-body">
+            <div class="card-mais-meta">Cidades · 6 min</div>
+            <div class="card-mais-titulo">Cidades mais sustentáveis do Brasil</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="home-container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="navbar-logo-icon">
+            <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil">
+          </div>
+          <span>ReusoFácil</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+          <a href="#">Contato</a>
+        </div>
+        <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script>
+    function filtrar(btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
