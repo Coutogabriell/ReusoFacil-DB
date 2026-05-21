@@ -27,6 +27,11 @@
   .hero-title { font-size: 46px; }
   .categorias-grid { grid-template-columns: repeat(2, 1fr); }
   .impacto-strip { grid-template-columns: 1fr 1fr; gap: var(--space-lg); min-height: auto; }
+
+  /* Mapa */
+  .mapa-main    { padding: 24px 32px 48px; }
+  .mapa-wrapper { grid-template-columns: 1fr 300px; }
+  .mapa-sidebar { height: 480px; }
 }
 
 /* ── 900px (layouts de tela cheia) ──────────────*/
@@ -34,12 +39,21 @@
   /* Reseta o body fixo usado em home e educação */
   body { height: auto; overflow: auto; }
 
-  /* Educação — seletor "main" genérico; .mapa-main em mapa.css tem prioridade */
+  /* Educação — seletor "main" genérico; .mapa-main abaixo tem prioridade */
   main { padding: var(--space-lg) var(--space-lg) 0; }
   .home-container { padding: 0 var(--space-md); }
   .secao-principal { grid-template-columns: 1fr; }
   .cards-mais { grid-template-columns: 1fr; }
   .reader-title { font-size: 26px; }
+
+  /* Mapa */
+  .mapa-main                 { padding: 20px var(--space-lg) 40px; overflow-x: hidden; }
+  .mapa-wrapper              { grid-template-columns: 1fr; }
+  .mapa-container            { height: 360px; }
+  .mapa-sidebar              { height: auto; }
+  .mapa-point-list           { flex: none; max-height: 220px; }
+  .mapa-search-input-wrapper { width: 100%; }
+  .mapa-search-bar           { flex-direction: column; align-items: stretch; }
 }
 
 /* ── 768px (mobile) ──────────────────────────── */
@@ -80,7 +94,15 @@
   .categorias-grid { grid-template-columns: repeat(2, 1fr); }
   .impacto-strip { grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px var(--space-lg); }
 
-  /* Mapa — breakpoints específicos em mapa.css (sobrescrevem o seletor "main" acima) */
+  /* Mapa */
+  .mapa-main           { padding: 16px var(--space-md) 32px; }
+  .mapa-container      { height: 300px; }
+  .mapa-sidebar        { overflow: hidden; }
+  .mapa-detail-card    { max-width: 100%; }
+  .mapa-detail-actions { flex-direction: column; }
+  .btn-como-chegar,
+  .btn-salvar-ponto    { width: 100%; }
+  .pac-container       { max-width: calc(100vw - 32px) !important; }
 
   /* Login */
   .login-wrapper { flex-direction: column-reverse; height: auto; min-height: 100dvh; overflow-x: hidden; width: 100%; }
@@ -138,4 +160,11 @@
   .hero-actions .btn-ghost-white { width: 100%; justify-content: center; }
   .categorias-grid { grid-template-columns: 1fr; }
   .impacto-strip { grid-template-columns: 1fr; gap: var(--space-md); }
+
+  /* Mapa */
+  .mapa-main           { padding: 12px var(--space-sm) 24px; }
+  .mapa-container      { height: 240px; }
+  .mapa-page-header h1 { font-size: var(--text-xl); }
+  .mapa-filters        { gap: 6px; }
+  .filter-btn          { padding: 5px 12px; font-size: 12px; }
 }

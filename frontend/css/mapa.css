@@ -394,39 +394,3 @@ body {
   text-align: center;
 }
 
-/* ── Responsividade ── */
-
-@media (max-width: 1024px) {
-  .mapa-main    { padding: 24px 32px 48px; }
-  .mapa-wrapper { grid-template-columns: 1fr 300px; }
-  .mapa-sidebar { height: 480px; }
-}
-
-@media (max-width: 900px) {
-  .mapa-main                 { padding: 20px var(--space-lg) 40px; overflow-x: hidden; }
-  .mapa-wrapper              { grid-template-columns: 1fr; }
-  .mapa-container            { height: 360px; }
-  .mapa-sidebar              { height: auto; }
-  .mapa-point-list           { flex: none; max-height: 220px; }
-  .mapa-search-input-wrapper { width: 100%; }
-  .mapa-search-bar           { flex-direction: column; align-items: stretch; }
-}
-
-@media (max-width: 768px) {
-  .mapa-main           { padding: 16px var(--space-md) 32px; }
-  .mapa-container      { height: 300px; }
-  .mapa-sidebar        { overflow: hidden; }
-  .mapa-detail-card    { max-width: 100%; }
-  .mapa-detail-actions { flex-direction: column; }
-  .btn-como-chegar,
-  .btn-salvar-ponto    { width: 100%; }
-  .pac-container       { max-width: calc(100vw - 32px) !important; }
-}
-
-@media (max-width: 480px) {
-  .mapa-main           { padding: 12px var(--space-sm) 24px; }
-  .mapa-container      { height: 240px; }
-  .mapa-page-header h1 { font-size: var(--text-xl); }
-  .mapa-filters        { gap: 6px; }
-  .filter-btn          { padding: 5px 12px; font-size: 12px; }
-}
