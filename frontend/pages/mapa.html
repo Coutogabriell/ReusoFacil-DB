@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReusoFácil — Mapa de Coleta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Suwannaphum:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variaveis.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/mapa.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+
+      <a href="../index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">
+          <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil">
+        </div>
+        <span>ReusoFácil</span>
+      </a>
+
+      <div class="navbar-links-pill">
+        <ul class="navbar-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="categorias.html">Categorias</a></li>
+          <li><a href="mapa.html" class="active">Mapa de Coleta</a></li>
+          <li><a href="#">Favoritos</a></li>
+          <li><a href="educacao.html">Educação</a></li>
+          <li><a href="impacto.html">Meu Impacto</a></li>
+        </ul>
+      </div>
+
+      <div class="navbar-actions">
+        <a href="login.html" class="btn-entrar">Entrar</a>
+      </div>
+
+      <button class="navbar-hamburger" id="btnHamburger" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <div class="navbar-mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="mapa.html" class="active">Mapa de Coleta</a></li>
+        <li><a href="#">Favoritos</a></li>
+        <li><a href="educacao.html">Educação</a></li>
+        <li><a href="impacto.html">Meu Impacto</a></li>
+        <li><a href="login.html" class="mobile-entrar">Entrar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mapa-main">
+
+    <div class="mapa-page-header">
+      <h1>Pontos de Coleta Seletiva</h1>
+      <p class="mapa-subtitle">Encontre o ponto mais próximo de você</p>
+    </div>
+
+    <div class="mapa-search-bar">
+      <div class="mapa-search-input-wrapper">
+        <span class="mapa-search-icon">⌕</span>
+        <input type="text" id="mapaSearch" placeholder="Buscar bairro ou endereço..." class="mapa-input"
+          autocomplete="off" />
+      </div>
+      <div class="mapa-filters">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="plástico">Plástico</button>
+        <button class="filter-btn" data-filter="vidro">Vidro</button>
+        <button class="filter-btn" data-filter="eletrôn">Eletrônicos</button>
+        <button class="filter-btn" data-filter="orgân">Orgânicos</button>
+        <button class="filter-btn" data-filter="têxtil">Têxtil</button>
+      </div>
+    </div>
+
+    <div class="mapa-wrapper">
+
+      <div class="mapa-container">
+        <svg id="mapaSvg" class="mapa-svg" viewBox="0 0 860 480" preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="streets" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" />
+            </pattern>
+          </defs>
+
+          <rect width="860" height="480" fill="url(#streets)" />
+
+          <path d="M 0 380 Q 200 300 430 280 T 860 200" stroke="rgba(255,255,255,.7)" stroke-width="14" fill="none"
+            stroke-linecap="round" />
+          <path d="M 100 0 L 200 200 L 350 480" stroke="rgba(255,255,255,.5)" stroke-width="8" fill="none"
+            stroke-linecap="round" />
+
+          <ellipse cx="200" cy="380" rx="120" ry="60" fill="rgba(176,208,184,.6)" />
+          <ellipse cx="700" cy="320" rx="80" ry="50" fill="rgba(122,232,158,.3)" />
+
+          <circle class="voce-pulse" cx="320" cy="220" r="9" fill="none" stroke="#3b82f6" stroke-width="2" />
+          <circle cx="320" cy="220" r="9" fill="#3b82f6" stroke="#fff" stroke-width="3" />
+          <rect x="335" y="210" width="38" height="20" rx="10" fill="#fff" />
+          <text x="354" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700"
+            fill="#1e3a8a">Você</text>
+
+          <g id="mapMarkers"></g>
+        </svg>
+
+        <div class="mapa-controls">
+          <button class="mapa-ctrl-btn" aria-label="Zoom in">＋</button>
+          <button class="mapa-ctrl-btn" aria-label="Zoom out">−</button>
+        </div>
+
+        <div class="mapa-legend">
+          <span class="mapa-legend-item">
+            <span class="mapa-legend-dot green"></span>
+            Ponto ativo
+          </span>
+          <span class="mapa-legend-item">
+            <span class="mapa-legend-dot blue"></span>
+            Você
+          </span>
+        </div>
+      </div>
+
+      <div class="mapa-sidebar">
+        <h2 class="mapa-sidebar-title">Próximos a você</h2>
+        <div id="mapaDetailCard" class="mapa-detail-card"></div>
+        <div id="mapaPointList" class="mapa-point-list"></div>
+        <div id="mapaEmpty" class="mapa-empty" style="display:none">
+          Nenhum ponto encontrado.
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="home-container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="navbar-logo-icon">
+            <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil">
+          </div>
+          <span>ReusoFácil</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+          <a href="#">Contato</a>
+        </div>
+        <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/mapa.js"></script>
+
+</body>
+
+</html>
