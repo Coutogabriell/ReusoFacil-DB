@@ -68,19 +68,36 @@
 
   <main class="fav-main">
 
+    <!-- Banner: só aparece quando não logado -->
+    <div class="fav-banner-login" id="bannerLogin">
+      <div class="fav-banner-login-inner">
+        <span class="fav-banner-icon">🔒</span>
+        <span class="fav-banner-txt">Faça login para sincronizar seus favoritos com sua conta e acessá-los de qualquer
+          dispositivo.</span>
+        <a href="login.html" class="fav-banner-btn">Entrar</a>
+      </div>
+    </div>
+
+    <!-- Cabeçalho -->
     <div class="fav-header">
-      <h1>Meus favoritos</h1>
-      <p class="subtitle">Dicas que você salvou para consultar depois</p>
+      <div class="fav-header-info">
+        <h1>Meus Favoritos</h1>
+        <p class="fav-subtitle" id="favSubtitle">Carregando...</p>
+      </div>
+      <div class="fav-header-count" id="favCount"></div>
     </div>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="Todos">Todos</button>
-      <button class="filter-btn" data-filter="Roupas">Roupas</button>
-      <button class="filter-btn" data-filter="Alimentos">Alimentos</button>
-      <button class="filter-btn" data-filter="Eletrônicos">Eletrônicos</button>
-      <button class="filter-btn" data-filter="Embalagens">Embalagens</button>
+    <!-- Filtros -->
+    <div class="fav-filter-bar" id="filterBar"></div>
+
+    <!-- Loading -->
+    <div class="fav-loading" id="favLoading">
+      <div class="fav-loading-dot"></div>
+      <div class="fav-loading-dot"></div>
+      <div class="fav-loading-dot"></div>
     </div>
 
+    <!-- Grid de cards -->
     <div class="fav-grid" id="favGrid"></div>
 
   </main>

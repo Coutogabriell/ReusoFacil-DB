@@ -443,6 +443,20 @@ main>h1 {
   background: #c8e6c9;
 }
 
+.reader-msg-login {
+  margin-top: 10px;
+  font-size: var(--text-sm);
+  color: var(--red-text);
+  background: var(--red-bg);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  min-height: 0;
+}
+
+.reader-msg-login:empty {
+  display: none;
+}
+
 .home-container {
   width: 100%;
   max-width: 100%;

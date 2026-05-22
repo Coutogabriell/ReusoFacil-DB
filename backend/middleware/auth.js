@@ -1,6 +1,8 @@
 const jwt = require('jsonwebtoken');
 const SECRET = process.env.JWT_SECRET;
 
+if (!SECRET) console.error('[auth] JWT_SECRET não definido no .env — rotas protegidas vão rejeitar todos os tokens.');
+
 function auth(req, res, next) {
   const header = req.headers.authorization;
   if (!header?.startsWith('Bearer ')) {

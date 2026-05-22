@@ -2,23 +2,22 @@ const db = require('../config/database');
 
 const Progresso = {
   async buscar(usuario_id) {
-    const [[prog]] = await db.query(
-      'SELECT * FROM progresso WHERE usuario_id = ?',
-      [usuario_id]
-    );
-    const [[{ lidas }]] = await db.query(
-      'SELECT COUNT(*) AS lidas FROM leituras WHERE usuario_id = ?',
-      [usuario_id]
-    );
-    const [[{ favs }]] = await db.query(
-      'SELECT COUNT(*) AS favs FROM favoritos WHERE usuario_id = ?',
-      [usuario_id]
-    );
+    const [[row]] = await db.query(`
+      SELECT
+        COALESCE(p.pontos, 0)          AS pontos,
+        COALESCE(p.cats_exploradas, 0) AS cats_exploradas,
+        COUNT(DISTINCT l.dica_id)      AS dicas_lidas,
+        COUNT(DISTINCT fv.id)          AS favoritos
+      FROM (SELECT ? AS uid) base
+      LEFT JOIN progresso p  ON p.usuario_id  = base.uid
+      LEFT JOIN leituras  l  ON l.usuario_id  = base.uid
+      LEFT JOIN favoritos fv ON fv.usuario_id = base.uid
+    `, [usuario_id]);
     return {
-      pontos:          prog?.pontos          ?? 0,
-      dicas_lidas:     Number(lidas),
-      cats_exploradas: prog?.cats_exploradas ?? 0,
-      favoritos:       Number(favs),
+      pontos:          Number(row.pontos),
+      dicas_lidas:     Number(row.dicas_lidas),
+      cats_exploradas: Number(row.cats_exploradas),
+      favoritos:       Number(row.favoritos),
     };
   },
 

@@ -22,8 +22,11 @@ function formatarUsuario({ id, nome, email }) {
 
 function validarCadastro(nome, email, senha) {
   if (!nome || !email || !senha) return 'Preencha todos os campos.';
+  if (nome.length > 100) return 'Nome muito longo (máx. 100 caracteres).';
   if (!EMAIL_RE.test(email)) return 'E-mail inválido.';
+  if (email.length > 150) return 'E-mail muito longo.';
   if (senha.length < 8) return 'A senha deve ter no mínimo 8 caracteres.';
+  if (senha.length > 128) return 'Senha muito longa.';
   return null;
 }
 

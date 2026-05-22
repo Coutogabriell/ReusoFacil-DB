@@ -329,3 +329,14 @@ main {
 .tip-save:hover:not(.saved) {
   color: var(--gray-600);
 }
+
+.msg-salvar {
+  font-size: var(--text-sm);
+  color: var(--red-text);
+  background: var(--red-bg);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.msg-salvar:empty { display: none; }

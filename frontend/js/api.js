@@ -1,4 +1,4 @@
-const API_BASE = '/api';
+const API_BASE = 'http://localhost:3000/api';
 
 async function _request(path, options = {}) {
   const token = typeof obterToken === 'function' ? obterToken() : null;
@@ -24,12 +24,12 @@ const api = {
     buscar: (id) => _request(`/dicas/${id}`),
   },
   favoritos: {
-    listar:    ()         => _request('/favoritos'),
-    adicionar: (dica_id)  => _request('/favoritos', { method: 'POST', body: JSON.stringify({ dica_id }) }),
-    remover:   (dica_id)  => _request(`/favoritos/${dica_id}`, { method: 'DELETE' }),
+    listar: () => _request('/favoritos'),
+    adicionar: (dica_id) => _request('/favoritos', { method: 'POST', body: JSON.stringify({ dica_id }) }),
+    remover: (dica_id) => _request(`/favoritos/${dica_id}`, { method: 'DELETE' }),
   },
   progresso: {
-    buscar:           ()        => _request('/progresso'),
+    buscar: () => _request('/progresso'),
     registrarLeitura: (dica_id) => _request('/progresso/leitura', { method: 'POST', body: JSON.stringify({ dica_id }) }),
   },
 };

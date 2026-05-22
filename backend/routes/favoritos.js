@@ -18,9 +18,11 @@ router.get('/', async (req, res) => {
 
 router.post('/', async (req, res) => {
   const dica_id = Number(req.body?.dica_id);
-  if (!dica_id) return res.status(400).json({ erro: 'dica_id obrigatório.' });
+  if (!Number.isInteger(dica_id) || dica_id <= 0)
+    return res.status(400).json({ erro: 'dica_id inválido.' });
   try {
-    await Favorito.adicionar(req.usuario.id, dica_id);
+    const adicionado = await Favorito.adicionar(req.usuario.id, dica_id);
+    if (!adicionado) return res.status(409).json({ erro: 'Já está nos favoritos.' });
     await Progresso.registrarFavorito(req.usuario.id);
     res.status(201).json({ ok: true });
   } catch (err) {
@@ -31,6 +33,8 @@ router.post('/', async (req, res) => {
 
 router.delete('/:dica_id', async (req, res) => {
   const dica_id = Number(req.params.dica_id);
+  if (!Number.isInteger(dica_id) || dica_id <= 0)
+    return res.status(400).json({ erro: 'dica_id inválido.' });
   try {
     await Favorito.remover(req.usuario.id, dica_id);
     res.json({ ok: true });

@@ -17,7 +17,8 @@ router.get('/', async (req, res) => {
 
 router.post('/leitura', async (req, res) => {
   const dica_id = Number(req.body?.dica_id);
-  if (!dica_id) return res.status(400).json({ erro: 'dica_id obrigatório.' });
+  if (!Number.isInteger(dica_id) || dica_id <= 0)
+    return res.status(400).json({ erro: 'dica_id inválido.' });
   try {
     await Progresso.registrarLeitura(req.usuario.id, dica_id);
     res.json({ ok: true });
