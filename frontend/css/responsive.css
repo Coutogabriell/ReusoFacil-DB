@@ -32,6 +32,13 @@
   .mapa-main    { padding: 24px 32px 48px; }
   .mapa-wrapper { grid-template-columns: 1fr 300px; }
   .mapa-sidebar { height: 480px; }
+
+  /* Categorias */
+  .cat-breadcrumb { padding: 20px 40px 0; }
+  .cat-subnav     { padding: 12px 40px 0; }
+  .cat-banner     { margin: 20px 40px 0; }
+  .cat-stats      { padding: 24px 40px 0; }
+  .cat-tips-section { padding: 36px 40px 60px; }
 }
 
 /* ── 900px (layouts de tela cheia) ──────────────*/
@@ -54,6 +61,10 @@
   .mapa-point-list           { flex: none; max-height: 220px; }
   .mapa-search-input-wrapper { width: 100%; }
   .mapa-search-bar           { flex-direction: column; align-items: stretch; }
+
+  /* Categorias */
+  .cat-stats    { grid-template-columns: 1fr; }
+  .cat-tips-grid { grid-template-columns: 1fr; }
 }
 
 /* ── 768px (mobile) ──────────────────────────── */
@@ -103,6 +114,16 @@
   .btn-como-chegar,
   .btn-salvar-ponto    { width: 100%; }
   .pac-container       { max-width: calc(100vw - 32px) !important; }
+
+  /* Categorias */
+  .cat-breadcrumb   { padding: 16px var(--space-md) 0; }
+  .cat-subnav       { padding: 12px var(--space-md) 0; }
+  .cat-banner       { margin: 16px var(--space-md) 0; padding: 24px var(--space-lg); gap: 16px; }
+  .cat-banner-title { font-size: 28px; }
+  .cat-banner-icon  { width: 64px; height: 64px; font-size: 32px; border-radius: 16px; }
+  .cat-stats        { padding: 16px var(--space-md) 0; grid-template-columns: repeat(3, 1fr); }
+  .cat-tips-section { padding: 24px var(--space-md) 40px; }
+  .cat-tips-grid    { grid-template-columns: 1fr; }
 
   /* Login */
   .login-wrapper { flex-direction: column-reverse; height: auto; min-height: 100dvh; overflow-x: hidden; width: 100%; }
@@ -167,4 +188,11 @@
   .mapa-page-header h1 { font-size: var(--text-xl); }
   .mapa-filters        { gap: 6px; }
   .filter-btn          { padding: 5px 12px; font-size: 12px; }
+
+  /* Categorias */
+  .cat-banner      { padding: 20px var(--space-md); flex-wrap: wrap; }
+  .cat-banner-icon { width: 52px; height: 52px; font-size: 26px; }
+  .cat-stats       { grid-template-columns: 1fr; }
+  .stat-tile-n     { font-size: 28px; }
+  .cat-tip-card    { padding: 16px; }
 }
