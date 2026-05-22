@@ -172,11 +172,56 @@
     renderLista(visiveis);
   }
 
+  function calcularHoras(openingHours) {
+    if (!openingHours) return null;
+    const aberto = openingHours.isOpen();
+    if (!aberto) return { status: 'soon', hours: 'Fechado' };
+
+    const now      = new Date();
+    const periods  = openingHours.periods;
+    if (!periods)  return { status: 'open', hours: 'Aberto agora' };
+
+    const periodo = periods.find(p => p.open.day === now.getDay());
+    if (!periodo?.close) return { status: 'open', hours: 'Aberto agora' };
+
+    const fechaH    = parseInt(periodo.close.time.slice(0, 2));
+    const fechaM    = parseInt(periodo.close.time.slice(2));
+    const nowMin    = now.getHours() * 60 + now.getMinutes();
+    const fechaMin  = fechaH * 60 + fechaM;
+    const restantes = fechaMin - nowMin;
+
+    if (restantes <= 30 && restantes > 0) {
+      return { status: 'soon', hours: `Fecha em ${restantes} min` };
+    }
+    return {
+      status: 'open',
+      hours:  `Fecha às ${String(fechaH).padStart(2, '0')}:${String(fechaM).padStart(2, '0')}`,
+    };
+  }
+
+  function buscarDetalhes(id) {
+    placesService.getDetails(
+      { placeId: id, fields: ['opening_hours'] },
+      (place, status) => {
+        if (status !== google.maps.places.PlacesServiceStatus.OK) return;
+        const ponto = pontos.find(p => p.id === id);
+        if (!ponto || ponto.id !== selectedId) return;
+
+        const resultado = calcularHoras(place.opening_hours);
+        if (!resultado) return;
+        ponto.status = resultado.status;
+        ponto.hours  = resultado.hours;
+        renderDetalhe();
+      }
+    );
+  }
+
   function selecionar(id) {
     selectedId = id;
     const p = pontos.find(pt => pt.id === id);
     if (p && map) map.panTo({ lat: p.lat, lng: p.lng });
     render();
+    if (p) buscarDetalhes(id);
   }
 
   function mostrarCarregando() {
