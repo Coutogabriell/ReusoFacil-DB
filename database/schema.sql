@@ -26,11 +26,14 @@ CREATE TABLE IF NOT EXISTS categorias (
 
 -- Tabela de dicas
 CREATE TABLE IF NOT EXISTS dicas (
-  id           INT AUTO_INCREMENT PRIMARY KEY,
-  categoria_id INT NOT NULL,
-  titulo       VARCHAR(200) NOT NULL,
-  descricao    TEXT,
-  criado_em    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  categoria_id  INT NOT NULL,
+  titulo        VARCHAR(200) NOT NULL,
+  descricao     TEXT,
+  tempo_leitura VARCHAR(20),
+  emoji         VARCHAR(10),
+  destaque      TINYINT(1) DEFAULT 0,
+  criado_em     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE
 );
 
@@ -43,6 +46,16 @@ CREATE TABLE IF NOT EXISTS favoritos (
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
   FOREIGN KEY (dica_id)    REFERENCES dicas(id)    ON DELETE CASCADE,
   UNIQUE KEY uq_favorito (usuario_id, dica_id)
+);
+
+-- Tabela de leituras (controla quais dicas cada usuário já leu)
+CREATE TABLE IF NOT EXISTS leituras (
+  usuario_id INT NOT NULL,
+  dica_id    INT NOT NULL,
+  lido_em    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, dica_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (dica_id)    REFERENCES dicas(id)    ON DELETE CASCADE
 );
 
 -- Tabela de progresso (gamificação)

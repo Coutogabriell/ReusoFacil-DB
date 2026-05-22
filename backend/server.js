@@ -23,6 +23,7 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 app.use('/api/auth', authLimiter, require('./routes/auth'));
 app.use('/api/dicas', require('./routes/dicas'));
 app.use('/api/favoritos', require('./routes/favoritos'));
+app.use('/api/progresso', require('./routes/progresso'));
 
 app.get('/api', (_req, res) => {
   res.json({ message: 'ReusoFácil API funcionando!' });
