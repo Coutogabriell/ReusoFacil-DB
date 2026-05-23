@@ -60,4 +60,12 @@ INSERT IGNORE INTO dicas (id, categoria_id, titulo, descricao, tempo_leitura, em
 
   (22, 6, 'Moda circular: o que é e como participar',
    'Aluguel, troca e brechó: maneiras de renovar o guarda-roupa sem produzir uma peça nova. A indústria da moda é responsável por 10% das emissões globais de CO₂ — escolher peças de segunda mão ou participar de eventos de troca pode fazer diferença real.',
-   '5 min', '👗', 0);
+   '5 min', '👗', 0),
+
+  (23, 5, 'Como os símbolos de reciclagem funcionam',
+   'Os números dentro do triângulo de reciclagem identificam o tipo de plástico: PET (1), PEAD (2), PVC (3), entre outros. Conhecer esses códigos ajuda a separar o lixo corretamente e aumenta as chances de o material ser reaproveitado na sua cidade.',
+   '4 min', '♻️', 0),
+
+  (24, 7, 'Coleta seletiva: como funciona na prática',
+   'A coleta seletiva separa recicláveis (papel, plástico, metal e vidro) do lixo orgânico antes do caminhão coletar. Municípios com alta adesão reduzem em até 40% o volume enviado a aterros e geram empregos nas cooperativas de triagem.',
+   '5 min', '🗑️', 0);

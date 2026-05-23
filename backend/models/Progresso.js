@@ -4,10 +4,10 @@ const Progresso = {
   async buscar(usuario_id) {
     const [[row]] = await db.query(`
       SELECT
-        COALESCE(p.pontos, 0)          AS pontos,
-        COALESCE(p.cats_exploradas, 0) AS cats_exploradas,
-        COUNT(DISTINCT l.dica_id)      AS dicas_lidas,
-        COUNT(DISTINCT fv.id)          AS favoritos
+        COALESCE(MAX(p.pontos), 0)          AS pontos,
+        COALESCE(MAX(p.cats_exploradas), 0) AS cats_exploradas,
+        COUNT(DISTINCT l.dica_id)           AS dicas_lidas,
+        COUNT(DISTINCT fv.id)               AS favoritos
       FROM (SELECT ? AS uid) base
       LEFT JOIN progresso p  ON p.usuario_id  = base.uid
       LEFT JOIN leituras  l  ON l.usuario_id  = base.uid

@@ -28,12 +28,21 @@ const ARTICLES_DEFAULT = [
     id: 0, title: 'Moda circular: o que é e como participar', cat: 'Consumo', read: '5 min', emoji: '👗', featured: false,
     body: 'Aluguel, troca e brechó: maneiras de renovar o guarda-roupa sem produzir uma peça nova. A indústria da moda é responsável por 10% das emissões globais de CO₂.'
   },
+  {
+    id: 0, title: 'Como os símbolos de reciclagem funcionam', cat: 'Reciclagem', read: '4 min', emoji: '♻️', featured: false,
+    body: 'Os números dentro do triângulo de reciclagem identificam o tipo de plástico: PET (1), PEAD (2), PVC (3), entre outros. Conhecer esses códigos ajuda a separar o lixo corretamente e aumenta as chances de o material ser reaproveitado na sua cidade.'
+  },
+  {
+    id: 0, title: 'Coleta seletiva: como funciona na prática', cat: 'Cidades', read: '5 min', emoji: '🗑️', featured: false,
+    body: 'A coleta seletiva separa recicláveis (papel, plástico, metal e vidro) do lixo orgânico antes do caminhão coletar. Municípios com alta adesão reduzem em até 40% o volume enviado a aterros e geram empregos nas cooperativas de triagem.'
+  },
 ];
 
 /* ---- Estado ---- */
 let ARTICLES = [...ARTICLES_DEFAULT];
 let currentFilter = 'Todos';
 let currentArticle = null;
+const savedArticles = new Set();
 
 /* ---- Carrega artigos da API ---- */
 async function carregarDicas() {
@@ -66,8 +75,13 @@ function renderArticles() {
     : ARTICLES.filter(a => a.cat === currentFilter);
 
   const nonFeatured = list.filter(a => !a.featured);
+  const listaArticles = nonFeatured.slice(0, 4);
+  const listaTitles = new Set(listaArticles.map(a => a.title));
+  const featured = list.find(a => a.featured);
+  if (featured) listaTitles.add(featured.title);
+  const maisArticles = list.filter(a => !listaTitles.has(a.title)).slice(0, 3);
 
-  listaEl.innerHTML = nonFeatured.slice(0, 4).map(a => `
+  listaEl.innerHTML = listaArticles.map(a => `
     <button class="item-artigo" data-id="${a.id}" data-title="${escHtml(a.title)}">
       <div class="item-icon">${escHtml(a.emoji)}</div>
       <div class="item-info">
@@ -78,7 +92,7 @@ function renderArticles() {
     </button>
   `).join('');
 
-  cardsMaisEl.innerHTML = list.slice(0, 3).map(a => `
+  cardsMaisEl.innerHTML = maisArticles.map(a => `
     <button class="card-mais" data-id="${a.id}" data-title="${escHtml(a.title)}">
       <div class="card-mais-img">
         <div class="card-mais-img-badge">${escHtml(a.emoji)} ${escHtml(a.cat).toUpperCase()}</div>
@@ -108,8 +122,9 @@ function openArticle(article) {
   document.getElementById('readerBody').textContent = article.body;
 
   const btnSalvar = document.getElementById('btnSalvar');
-  btnSalvar.textContent = '★ Salvar artigo';
-  btnSalvar.disabled = false;
+  const jaSalvo = savedArticles.has(article.title);
+  btnSalvar.textContent = jaSalvo ? '★ Já nos favoritos' : '★ Salvar artigo';
+  btnSalvar.disabled = jaSalvo;
 
   document.getElementById('listagem').classList.add('hidden');
   document.getElementById('readerView').classList.add('visible');
@@ -127,9 +142,19 @@ function closeArticle() {
   document.getElementById('listagem').classList.remove('hidden');
 }
 
+/* ---- Carrega favoritos já salvos ---- */
+async function carregarFavoritos() {
+  if (!estaLogado()) return;
+  try {
+    const favs = await api.favoritos.listar();
+    favs.forEach(f => savedArticles.add(f.titulo));
+  } catch { /* ignora se API offline */ }
+}
+
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', async () => {
   await carregarDicas();
+  await carregarFavoritos();
   renderArticles();
 
   // Filtros
@@ -155,16 +180,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnSalvar').addEventListener('click', async () => {
     if (!currentArticle) return;
 
+    const msg = document.getElementById('msgLogin');
+
     if (!estaLogado()) {
-      const msg = document.getElementById('msgLogin');
       msg.textContent = '⚠ Faça login para salvar artigos nos favoritos.';
       clearTimeout(msg._t);
       msg._t = setTimeout(() => { msg.textContent = ''; }, 3500);
       return;
     }
     if (!currentArticle.id) {
-      const msg = document.getElementById('msgLogin');
-      msg.textContent = '⚠ Servidor offline. Inicie o servidor para salvar artigos.';
+      msg.textContent = '⚠ Este artigo não está disponível para salvar. O servidor pode estar offline.';
       clearTimeout(msg._t);
       msg._t = setTimeout(() => { msg.textContent = ''; }, 4000);
       return;
@@ -174,14 +199,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.disabled = true;
     try {
       await api.favoritos.adicionar(currentArticle.id);
-      btn.textContent = '★ Salvo nos favoritos!';
-      setTimeout(() => {
+      savedArticles.add(currentArticle.title);
+      btn.textContent = '★ Já nos favoritos';
+    } catch (err) {
+      if (err.message.includes('409')) {
+        savedArticles.add(currentArticle.title);
+        btn.textContent = '★ Já nos favoritos';
+      } else {
+        msg.textContent = '⚠ Erro ao salvar. Tente novamente.';
+        clearTimeout(msg._t);
+        msg._t = setTimeout(() => { msg.textContent = ''; }, 3500);
         btn.textContent = '★ Salvar artigo';
         btn.disabled = false;
-      }, 2500);
-    } catch (err) {
-      btn.textContent = err.message.includes('409') ? '★ Já nos favoritos' : '★ Salvar artigo';
-      btn.disabled = false;
+      }
     }
   });
 });

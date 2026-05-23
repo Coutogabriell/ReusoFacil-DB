@@ -13,7 +13,9 @@ body {
 main {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .home-container {
@@ -230,6 +232,9 @@ main {
 
 /* --- Dicas --- */
 .cat-tips-section {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   padding: 36px 80px 80px;
 }
 
@@ -319,6 +324,7 @@ main {
   transition: transform 0.15s, color 0.15s;
   flex-shrink: 0;
   font-family: inherit;
+  align-self: center;
 }
 
 .tip-save.saved {
