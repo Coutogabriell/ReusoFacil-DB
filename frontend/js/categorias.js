@@ -161,26 +161,23 @@ function renderTips(tips) {
 
       const isSaved = savedIds.has(t.id);
       btn.disabled = true;
+      const aplicarSalvo = (salvo) => {
+        btn.classList.toggle('saved', salvo);
+        btn.textContent = salvo ? '★' : '☆';
+        btn.title = salvo ? 'Salvo' : 'Salvar dica';
+        salvo ? savedIds.add(t.id) : savedIds.delete(t.id);
+        updateSavedCount();
+      };
+
       try {
         if (isSaved) {
           await api.favoritos.remover(t.id);
-          savedIds.delete(t.id);
         } else {
           await api.favoritos.adicionar(t.id);
-          savedIds.add(t.id);
         }
-        const nowSaved = !isSaved;
-        btn.classList.toggle('saved', nowSaved);
-        btn.textContent = nowSaved ? '★' : '☆';
-        btn.title = nowSaved ? 'Salvo' : 'Salvar dica';
-        updateSavedCount();
+        aplicarSalvo(!isSaved);
       } catch (err) {
-        if (err.message.includes('409')) {
-          savedIds.add(t.id);
-          btn.classList.add('saved');
-          btn.textContent = '★';
-          updateSavedCount();
-        }
+        if (err.message.includes('409')) aplicarSalvo(true);
       } finally {
         btn.disabled = false;
       }

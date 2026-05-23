@@ -326,16 +326,8 @@ body {
 
 .fav-empty-btn:hover { background: var(--green-dark); }
 
-/* ---- Footer container ---- */
-.home-container {
-  width: 100%;
-  max-width: 100%;
-  padding: 0 100px;
-}
-
 /* ---- Responsivo ---- */
 @media (max-width: 1024px) {
-  .home-container { padding: 0 40px; }
   .fav-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

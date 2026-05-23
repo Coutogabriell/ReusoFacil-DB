@@ -22,7 +22,14 @@
   background: var(--green-mid);
 }
 
-/* Container */
+/* Containers */
+.home-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 100px;
+}
+
 .container {
   width: 100%;
   max-width: var(--container-width);

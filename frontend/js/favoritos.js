@@ -80,11 +80,10 @@ async function removerFavorito(id) {
       console.error('[favoritos] erro ao remover:', err.message);
       return;
     }
-    favorites = favorites.filter(f => f.id !== id);
   } else {
-    favorites = favorites.filter(f => f.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites.filter(f => f.id !== id)));
   }
+  favorites = favorites.filter(f => f.id !== id);
   render();
 }
 
@@ -98,7 +97,10 @@ function renderFiltros() {
     const active = currentFilter === cat ? ' active' : '';
     return `<button class="filter-btn${active}" data-filter="${cat}">${cat} (${count})</button>`;
   }).join('');
+}
 
+function iniciarFiltros() {
+  const bar = document.getElementById('filterBar');
   bar.addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
@@ -178,6 +180,7 @@ function render() {
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', async () => {
   await carregarFavoritos();
+  iniciarFiltros();
   render();
 
   document.getElementById('favGrid').addEventListener('click', e => {

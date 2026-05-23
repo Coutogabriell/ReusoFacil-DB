@@ -44,6 +44,18 @@ let currentFilter = 'Todos';
 let currentArticle = null;
 const savedArticles = new Set();
 
+/* ---- Helpers ---- */
+function mostrarMsg(el, texto, ms = 3500) {
+  el.textContent = texto;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.textContent = ''; }, ms);
+}
+
+function marcarComoSalvo(btn) {
+  savedArticles.add(currentArticle.title);
+  btn.textContent = '★ Já nos favoritos';
+}
+
 /* ---- Carrega artigos da API ---- */
 async function carregarDicas() {
   try {
@@ -60,9 +72,16 @@ async function carregarDicas() {
       body: d.descricao || '',
       featured: !!d.destaque,
     }));
-  } catch {
-    /* mantém ARTICLES_DEFAULT */
-  }
+  } catch { /* mantém ARTICLES_DEFAULT */ }
+}
+
+/* ---- Carrega favoritos já salvos ---- */
+async function carregarFavoritos() {
+  if (!estaLogado()) return;
+  try {
+    const favs = await api.favoritos.listar();
+    favs.forEach(f => savedArticles.add(f.titulo));
+  } catch { /* ignora se API offline */ }
 }
 
 /* ---- Render ---- */
@@ -77,8 +96,12 @@ function renderArticles() {
   const nonFeatured = list.filter(a => !a.featured);
   const listaArticles = nonFeatured.slice(0, 4);
   const listaTitles = new Set(listaArticles.map(a => a.title));
-  const featured = list.find(a => a.featured);
-  if (featured) listaTitles.add(featured.title);
+  const featured = ARTICLES.find(a => a.featured);
+  if (featured) {
+    listaTitles.add(featured.title);
+    document.querySelector('#cardDestaque h2').textContent = featured.title;
+    document.querySelector('#cardDestaque .meta').textContent = `${featured.read} de leitura`;
+  }
   const maisArticles = list.filter(a => !listaTitles.has(a.title)).slice(0, 3);
 
   listaEl.innerHTML = listaArticles.map(a => `
@@ -103,15 +126,13 @@ function renderArticles() {
       </div>
     </button>
   `).join('');
+}
 
-  document.querySelectorAll('[data-id]').forEach(el => {
-    el.addEventListener('click', () => {
-      const article = ARTICLES.find(a =>
-        String(a.id) === el.dataset.id && a.title === el.dataset.title
-      );
-      if (article) openArticle(article);
-    });
-  });
+function abrirArtigoPorEl(el) {
+  const article = ARTICLES.find(a =>
+    String(a.id) === el.dataset.id && a.title === el.dataset.title
+  );
+  if (article) openArticle(article);
 }
 
 function openArticle(article) {
@@ -130,7 +151,6 @@ function openArticle(article) {
   document.getElementById('readerView').classList.add('visible');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  // Registra leitura no banco se logado e dica veio da API
   if (estaLogado() && article.id) {
     api.progresso.registrarLeitura(article.id).catch(() => { });
   }
@@ -142,15 +162,6 @@ function closeArticle() {
   document.getElementById('listagem').classList.remove('hidden');
 }
 
-/* ---- Carrega favoritos já salvos ---- */
-async function carregarFavoritos() {
-  if (!estaLogado()) return;
-  try {
-    const favs = await api.favoritos.listar();
-    favs.forEach(f => savedArticles.add(f.titulo));
-  } catch { /* ignora se API offline */ }
-}
-
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', async () => {
   await carregarDicas();
@@ -158,12 +169,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderArticles();
 
   // Abre artigo direto se vier da URL ?artigo=ID
-  const params = new URLSearchParams(location.search);
-  const artigoId = params.get('artigo');
+  const artigoId = new URLSearchParams(location.search).get('artigo');
   if (artigoId) {
     const article = ARTICLES.find(a => String(a.id) === artigoId);
     if (article) openArticle(article);
   }
+
+  // Delegação de eventos para os cards de artigo
+  document.getElementById('listaArtigos').addEventListener('click', e => {
+    const el = e.target.closest('[data-id]');
+    if (el) abrirArtigoPorEl(el);
+  });
+  document.getElementById('cardsMais').addEventListener('click', e => {
+    const el = e.target.closest('[data-id]');
+    if (el) abrirArtigoPorEl(el);
+  });
 
   // Filtros
   document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -188,7 +208,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelector('.btn-compartilhar').addEventListener('click', async () => {
     if (!currentArticle) return;
     const btn = document.querySelector('.btn-compartilhar');
-    const url = `${location.origin}${location.pathname}?artigo=${currentArticle.id}`;
+    const url = currentArticle.id
+      ? `${location.origin}${location.pathname}?artigo=${currentArticle.id}`
+      : `${location.origin}${location.pathname}`;
     const shareData = {
       title: currentArticle.title,
       text: `Confira este artigo no ReusoFácil: ${currentArticle.title}`,
@@ -215,11 +237,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const isMobile = navigator.maxTouchPoints > 0;
     if (isMobile && navigator.share) {
-      try {
-        await navigator.share(shareData);
-      } catch {
-        copiar();
-      }
+      try { await navigator.share(shareData); } catch { copiar(); }
     } else {
       copiar();
     }
@@ -228,36 +246,27 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Salvar artigo
   document.getElementById('btnSalvar').addEventListener('click', async () => {
     if (!currentArticle) return;
-
     const msg = document.getElementById('msgLogin');
+    const btn = document.getElementById('btnSalvar');
 
     if (!estaLogado()) {
-      msg.textContent = '⚠ Faça login para salvar artigos nos favoritos.';
-      clearTimeout(msg._t);
-      msg._t = setTimeout(() => { msg.textContent = ''; }, 3500);
+      mostrarMsg(msg, '⚠ Faça login para salvar artigos nos favoritos.');
       return;
     }
     if (!currentArticle.id) {
-      msg.textContent = '⚠ Este artigo não está disponível para salvar. O servidor pode estar offline.';
-      clearTimeout(msg._t);
-      msg._t = setTimeout(() => { msg.textContent = ''; }, 4000);
+      mostrarMsg(msg, '⚠ Este artigo não está disponível para salvar. O servidor pode estar offline.', 4000);
       return;
     }
 
-    const btn = document.getElementById('btnSalvar');
     btn.disabled = true;
     try {
       await api.favoritos.adicionar(currentArticle.id);
-      savedArticles.add(currentArticle.title);
-      btn.textContent = '★ Já nos favoritos';
+      marcarComoSalvo(btn);
     } catch (err) {
       if (err.message.includes('409')) {
-        savedArticles.add(currentArticle.title);
-        btn.textContent = '★ Já nos favoritos';
+        marcarComoSalvo(btn);
       } else {
-        msg.textContent = '⚠ Erro ao salvar. Tente novamente.';
-        clearTimeout(msg._t);
-        msg._t = setTimeout(() => { msg.textContent = ''; }, 3500);
+        mostrarMsg(msg, '⚠ Erro ao salvar. Tente novamente.');
         btn.textContent = '★ Salvar artigo';
         btn.disabled = false;
       }

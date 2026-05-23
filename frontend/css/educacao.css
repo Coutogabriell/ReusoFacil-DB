@@ -456,10 +456,3 @@ main>h1 {
 .reader-msg-login:empty {
   display: none;
 }
-
-.home-container {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0 100px;
-}
