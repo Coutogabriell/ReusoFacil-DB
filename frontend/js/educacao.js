@@ -157,6 +157,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   await carregarFavoritos();
   renderArticles();
 
+  // Abre artigo direto se vier da URL ?artigo=ID
+  const params = new URLSearchParams(location.search);
+  const artigoId = params.get('artigo');
+  if (artigoId) {
+    const article = ARTICLES.find(a => String(a.id) === artigoId);
+    if (article) openArticle(article);
+  }
+
   // Filtros
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -175,6 +183,47 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Voltar
   document.getElementById('btnVoltar').addEventListener('click', closeArticle);
+
+  // Compartilhar
+  document.querySelector('.btn-compartilhar').addEventListener('click', async () => {
+    if (!currentArticle) return;
+    const btn = document.querySelector('.btn-compartilhar');
+    const url = `${location.origin}${location.pathname}?artigo=${currentArticle.id}`;
+    const shareData = {
+      title: currentArticle.title,
+      text: `Confira este artigo no ReusoFácil: ${currentArticle.title}`,
+      url,
+    };
+
+    const copiar = () => {
+      try {
+        navigator.clipboard.writeText(url);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const original = btn.textContent;
+      btn.textContent = '✓ Link copiado!';
+      setTimeout(() => { btn.textContent = original; }, 2500);
+    };
+
+    const isMobile = navigator.maxTouchPoints > 0;
+    if (isMobile && navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch {
+        copiar();
+      }
+    } else {
+      copiar();
+    }
+  });
 
   // Salvar artigo
   document.getElementById('btnSalvar').addEventListener('click', async () => {
