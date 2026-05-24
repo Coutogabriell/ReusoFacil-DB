@@ -1,3 +1,7 @@
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 const API_BASE = 'http://localhost:3000/api';
 
 async function _request(path, options = {}) {
@@ -31,5 +35,8 @@ const api = {
   progresso: {
     buscar: () => _request('/progresso'),
     registrarLeitura: (dica_id) => _request('/progresso/leitura', { method: 'POST', body: JSON.stringify({ dica_id }) }),
+    registrarCategoria: (categoria_id) => _request('/progresso/categoria', { method: 'POST', body: JSON.stringify({ categoria_id }) }),
+    lidas: () => _request('/progresso/lidas'),
+    atividade: () => _request('/progresso/atividade'),
   },
 };

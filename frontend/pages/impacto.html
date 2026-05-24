@@ -68,40 +68,67 @@
 
   <main class="impacto-main">
 
-    <div class="impacto-header">
-      <h1>Meu Impacto</h1>
-      <p class="subtitle">Acompanhe seu progresso e conquistas</p>
-    </div>
-
-    <!-- KPI cards -->
-    <div class="kpi-grid" id="kpiGrid"></div>
-
-    <!-- Progresso semanal -->
-    <div class="progresso-banner">
-      <div class="progresso-deco"></div>
-      <div class="progresso-content">
-        <div class="progresso-pill">Progresso semanal</div>
-        <div class="progresso-nums">
-          <span class="progresso-big">12 / 16</span>
-          <span class="progresso-sub">dicas lidas esta semana</span>
+    <!-- Gate: exibido quando o usuário não está logado -->
+    <div class="impacto-gate hidden" id="impactoGate">
+      <div class="gate-card">
+        <div class="gate-icon">📊</div>
+        <h2 class="gate-title">Acompanhe seu impacto</h2>
+        <p class="gate-sub">Faça login para ver seus pontos acumulados, dicas lidas, categorias exploradas e conquistas desbloqueadas.</p>
+        <div class="gate-actions">
+          <a href="login.html" class="gate-btn-primary">Entrar na conta</a>
+          <a href="cadastro.html" class="gate-btn-secondary">Criar conta grátis</a>
         </div>
-        <div class="progresso-bar-track">
-          <div class="progresso-bar-fill" style="width: 75%"></div>
-        </div>
-        <div class="progresso-pct">75% da meta semanal concluída</div>
       </div>
     </div>
 
-    <!-- Conquistas + Atividade -->
-    <div class="impacto-bottom">
-      <div>
-        <h2>Conquistas</h2>
-        <div class="conquistas-grid" id="conquistas"></div>
+    <!-- Conteúdo: exibido quando o usuário está logado -->
+    <div id="impactoContent" class="hidden">
+
+      <div class="impacto-header">
+        <div class="impacto-header-left">
+          <h1>Meu Impacto</h1>
+          <p class="subtitle">Acompanhe seu progresso e conquistas</p>
+        </div>
+        <div class="nivel-badge" id="nivelBadge"></div>
       </div>
-      <div>
-        <h2>Atividade recente</h2>
-        <div class="atividade-card" id="atividade"></div>
+
+      <!-- KPI cards -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Progresso -->
+      <div class="progresso-banner">
+        <div class="progresso-deco"></div>
+        <div class="progresso-content">
+          <div class="progresso-pill">Progresso</div>
+          <div class="progresso-nums">
+            <span class="progresso-big" id="progressoNum">0 / 16</span>
+            <span class="progresso-sub">dicas e artigos lidos</span>
+          </div>
+          <div class="progresso-bar-track">
+            <div class="progresso-bar-fill" id="progressoBar" style="width: 0%"></div>
+          </div>
+          <div class="progresso-pct" id="progressoPct">0% da meta concluída</div>
+        </div>
       </div>
+
+      <!-- Progresso por categoria -->
+      <div class="cats-progress-section">
+        <h2>Progresso por categoria</h2>
+        <div class="cats-progress-grid" id="catsProgressGrid"></div>
+      </div>
+
+      <!-- Conquistas + Atividade -->
+      <div class="impacto-bottom">
+        <div>
+          <h2>Conquistas</h2>
+          <div class="conquistas-grid" id="conquistas"></div>
+        </div>
+        <div>
+          <h2>Atividade recente</h2>
+          <div class="atividade-card" id="atividade"></div>
+        </div>
+      </div>
+
     </div>
 
   </main>

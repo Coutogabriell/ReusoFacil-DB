@@ -1,7 +1,3 @@
-function escHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 const SLUG_TO_ID = { roupas: 1, alimentos: 2, eletronicos: 3, embalagens: 4 };
 
 const CATEGORIA_DATA = {
@@ -74,6 +70,7 @@ const CATEGORIA_DATA = {
 const TONE_CLASS = { warm: 'stat-tile--warm', red: 'stat-tile--red', indigo: 'stat-tile--indigo' };
 
 let savedIds = new Set();
+let readIds = new Set();
 let currentTips = [];
 
 function getSlug() {
@@ -99,6 +96,14 @@ async function carregarSalvos() {
   try {
     const favs = await api.favoritos.listar();
     savedIds = new Set(favs.map(f => f.id));
+  } catch { }
+}
+
+async function carregarLidos() {
+  if (!estaLogado()) return;
+  try {
+    const ids = await api.progresso.lidas();
+    readIds = new Set(ids);
   } catch { }
 }
 
@@ -132,32 +137,36 @@ function renderStats(stats) {
 function renderTips(tips) {
   const grid = document.getElementById('catTipsGrid');
 
-  grid.innerHTML = tips.map((t, i) => `
-    <div class="cat-tip-card pop" style="animation-delay:${i * 60}ms">
-      <div class="tip-number">${escHtml(t.n)}</div>
-      <div class="tip-body">
-        <div class="tip-title">${escHtml(t.title)}</div>
-        <div class="tip-desc">${escHtml(t.body)}</div>
-      </div>
-      <button class="tip-save${savedIds.has(t.id) ? ' saved' : ''}" data-idx="${i}"
-        title="${savedIds.has(t.id) ? 'Salvo' : 'Salvar dica'}">
-        ${savedIds.has(t.id) ? '★' : '☆'}
-      </button>
-    </div>
-  `).join('');
+  grid.innerHTML = tips.map((t, i) => {
+    const saved = savedIds.has(t.id);
+    const read  = readIds.has(t.id);
+    return `
+      <div class="cat-tip-card pop${read ? ' read' : ''}" style="animation-delay:${i * 60}ms">
+        <div class="tip-number">${escHtml(t.n)}</div>
+        <div class="tip-body">
+          <div class="tip-title">${escHtml(t.title)}</div>
+          <div class="tip-desc">${escHtml(t.body)}</div>
+        </div>
+        <button class="tip-save${saved ? ' saved' : ''}" title="${saved ? 'Salvo' : 'Salvar dica'}">
+          ${saved ? '★' : '☆'}
+        </button>
+      </div>`;
+  }).join('');
 
-  grid.querySelectorAll('.tip-save').forEach(btn => {
+  grid.querySelectorAll('.cat-tip-card').forEach((card, i) => {
+    const t   = currentTips[i];
+    const btn = card.querySelector('.tip-save');
+
+    card.querySelector('.tip-body').addEventListener('click', () => {
+      if (!t?.id || !estaLogado() || readIds.has(t.id)) return;
+      readIds.add(t.id);
+      card.classList.add('read');
+      api.progresso.registrarLeitura(t.id).catch(() => {});
+    });
+
     btn.addEventListener('click', async () => {
-      const t = currentTips[Number(btn.dataset.idx)];
-
-      if (!estaLogado()) {
-        showMsg('⚠ Faça login para salvar dicas nos favoritos.');
-        return;
-      }
-      if (!t.id) {
-        showMsg('⚠ Servidor offline. Inicie o servidor para salvar dicas.');
-        return;
-      }
+      if (!estaLogado()) { showMsg('⚠ Faça login para salvar dicas nos favoritos.'); return; }
+      if (!t.id)         { showMsg('⚠ Servidor offline. Inicie o servidor para salvar dicas.'); return; }
 
       const isSaved = savedIds.has(t.id);
       btn.disabled = true;
@@ -168,13 +177,9 @@ function renderTips(tips) {
         salvo ? savedIds.add(t.id) : savedIds.delete(t.id);
         updateSavedCount();
       };
-
       try {
-        if (isSaved) {
-          await api.favoritos.remover(t.id);
-        } else {
-          await api.favoritos.adicionar(t.id);
-        }
+        if (isSaved) { await api.favoritos.remover(t.id); }
+        else         { await api.favoritos.adicionar(t.id); }
         aplicarSalvo(!isSaved);
       } catch (err) {
         if (err.message.includes('409')) aplicarSalvo(true);
@@ -206,15 +211,23 @@ async function renderPage(slug) {
   renderStats(data.stats);
 
   const apiTips = await carregarDicasApi(slug);
-  currentTips = (apiTips && apiTips.length > 0)
+  currentTips = apiTips?.length > 0
     ? apiTips
     : data.tips.map(t => ({ id: 0, n: t.n, title: t.title, body: t.body }));
 
   renderTips(currentTips);
+
+  if (estaLogado()) {
+    const categoria_id = SLUG_TO_ID[slug];
+    if (categoria_id) api.progresso.registrarCategoria(categoria_id).catch(() => {});
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  await carregarSalvos();
+  if (estaLogado()) {
+    document.getElementById('tipsHint').classList.remove('hidden');
+  }
+  await Promise.all([carregarSalvos(), carregarLidos()]);
   await renderPage(getSlug());
 
   document.querySelectorAll('.chip').forEach(btn => {

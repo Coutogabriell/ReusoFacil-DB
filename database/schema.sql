@@ -58,6 +58,15 @@ CREATE TABLE IF NOT EXISTS leituras (
   FOREIGN KEY (dica_id)    REFERENCES dicas(id)    ON DELETE CASCADE
 );
 
+-- Tabela de categorias visitadas (gamificação)
+CREATE TABLE IF NOT EXISTS categorias_visitadas (
+  usuario_id   INT NOT NULL,
+  categoria_id INT NOT NULL,
+  visitado_em  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, categoria_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
+
 -- Tabela de progresso (gamificação)
 CREATE TABLE IF NOT EXISTS progresso (
   id              INT AUTO_INCREMENT PRIMARY KEY,

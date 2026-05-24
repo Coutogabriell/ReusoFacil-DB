@@ -268,6 +268,11 @@ main {
   transition: box-shadow var(--transition), transform var(--transition);
 }
 
+.cat-tip-card.read {
+  border-color: var(--green-border);
+  background: var(--green-light);
+}
+
 .cat-tip-card:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
@@ -290,6 +295,7 @@ main {
 .tip-body {
   flex: 1;
   min-width: 0;
+  cursor: pointer;
 }
 
 .tip-title {
@@ -339,3 +345,13 @@ main {
 }
 
 .msg-salvar:empty { display: none; }
+
+.tips-hint {
+  font-size: var(--text-sm);
+  color: var(--green-mid);
+  background: var(--green-light);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  margin-bottom: 12px;
+}
