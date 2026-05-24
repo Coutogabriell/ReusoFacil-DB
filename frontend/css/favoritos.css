@@ -326,20 +326,3 @@ body {
 
 .fav-empty-btn:hover { background: var(--green-dark); }
 
-/* ---- Responsivo ---- */
-@media (max-width: 1024px) {
-  .fav-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 900px) {
-  body { height: auto; overflow: auto; }
-  .fav-main { overflow: visible; padding: 0 var(--space-lg) 0; }
-  .fav-grid-wrapper { overflow: visible; }
-}
-
-@media (max-width: 768px) {
-  .fav-main { padding: 0 var(--space-md) var(--space-md); }
-  .fav-grid { grid-template-columns: 1fr; }
-  .fav-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .fav-banner-login-inner { flex-direction: column; align-items: flex-start; }
-}

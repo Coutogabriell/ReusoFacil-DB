@@ -33,6 +33,8 @@ app.use('/api/auth', authLimiter, require('./routes/auth'));
 app.use('/api/dicas', require('./routes/dicas'));
 app.use('/api/favoritos', require('./routes/favoritos'));
 app.use('/api/progresso', require('./routes/progresso'));
+app.use('/api/usuarios', require('./routes/usuarios'));
+app.use('/api/pontos', require('./routes/pontos'));
 
 app.get('/api', (_req, res) => {
   res.json({ message: 'ReusoFácil API funcionando!' });

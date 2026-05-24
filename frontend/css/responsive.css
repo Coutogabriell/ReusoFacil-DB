@@ -39,6 +39,12 @@
   .cat-banner     { margin: 20px 40px 0; }
   .cat-stats      { padding: 24px 40px 0; }
   .cat-tips-section { padding: 36px 40px 60px; }
+
+  /* Impacto */
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Favoritos */
+  .fav-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ── 900px (layouts de tela cheia) ──────────────*/
@@ -65,6 +71,17 @@
   /* Categorias */
   .cat-stats    { grid-template-columns: 1fr; }
   .cat-tips-grid { grid-template-columns: 1fr; }
+
+  /* Impacto */
+  .impacto-main    { overflow: visible; padding: var(--space-lg); }
+  .impacto-bottom  { grid-template-columns: 1fr; }
+  .impacto-header  { flex-direction: column; align-items: flex-start; }
+  .progresso-big   { font-size: 36px; }
+  .cats-progress-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Favoritos */
+  .fav-main        { overflow: visible; padding: 0 var(--space-lg) 0; }
+  .fav-grid-wrapper { overflow: visible; }
 }
 
 /* ── 768px (mobile) ──────────────────────────── */
@@ -154,6 +171,17 @@
   .cadastro-form-side { flex: 1; padding: 32px 20px; justify-content: center; }
   .cadastro-form-box { max-width: 100%; width: 100%; }
   .cadastro-form-box h1 { font-size: var(--text-xl); }
+
+  /* Impacto */
+  .impacto-main     { padding: var(--space-md); }
+  .kpi-grid         { grid-template-columns: repeat(2, 1fr); }
+  .conquistas-grid  { grid-template-columns: repeat(2, 1fr); }
+
+  /* Favoritos */
+  .fav-main         { padding: 0 var(--space-md) var(--space-md); }
+  .fav-grid         { grid-template-columns: 1fr; }
+  .fav-header       { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .fav-banner-login-inner { flex-direction: column; align-items: flex-start; }
 }
 
 /* ── 480px (mobile pequeno) ──────────────────── */
@@ -195,4 +223,7 @@
   .cat-stats       { grid-template-columns: 1fr; }
   .stat-tile-n     { font-size: 28px; }
   .cat-tip-card    { padding: 16px; }
+
+  /* Impacto */
+  .progresso-big { font-size: 28px; }
 }
