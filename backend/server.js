@@ -40,6 +40,10 @@ app.get('/api', (_req, res) => {
   res.json({ message: 'ReusoFácil API funcionando!' });
 });
 
+app.get('/api/config', (_req, res) => {
+  res.json({ mapsKey: process.env.MAPS_API_KEY || '' });
+});
+
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
